@@ -5,7 +5,7 @@ bb0fcef0984059c17931bc16abfa65eb2f6b2126f01b9346abcb0e43e231d695  ./PLAN-2.md
 d97b0c400b97681d04eba03273e3da33f42aa1324615b06fea62ce67eb4b6b8f  ./README.md
 737a2b8ceb0f01569f58de376656b29e129acb7e1c7bb90c8394192810a9287c  ./anchor/PLAN.sha256
 eca08a8f964295049601ce5c10aaeada02bedb312da710aac7ed05868b753a5e  ./anchor/anchor.json
-13a17dc9e805c50b08991234c706b4042764416a08fdd5a3a6c05a7c6c4cb19a  ./check.py
+696c491d6fdb05f4d80c81fa6a655fc35c89c7479593d7001f368005b97b974c  ./check.py
 085c468f3e13a7e6c7b695d3614b6f0a6e13d8ea5344aeccc35b85afec7ae8d5  ./contracts/BankToken.json
 6b4c2e697970c9f9b44096cc02daaccef8b009466fae24336e1d3c91e2b24fcb  ./contracts/BankToken.sol
 f8ee549d7cbeca18c0c809eb4fa54c9d53e0761f79999c5128cd3659ce6b92e6  ./contracts/ListedToken.json
@@ -13,6 +13,8 @@ f8ee549d7cbeca18c0c809eb4fa54c9d53e0761f79999c5128cd3659ce6b92e6  ./contracts/Li
 7f6309fca34525012c6f7138ab5357f1c4aec37b37d47b6c4ad14c8a1ca8a3ee  ./contracts/rayls-error-names.json
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./data/avalanche-10-percent-d-log.txt
 c5254efeb704088fed5b49614a1c82152508ce8cdaae9c2f418d86488eeea456  ./data/avalanche-equal-weights-d-log.txt
+3df5964074f48a26f6faf67a59001a0d9776bf0e7b79bc619f7e91ece3f23aeb  ./data/avalanche-outage-1down.json
+672b1f5c2391c207ddb0a0a050c05c720d9b6d31eebf4f6db43c585cde65ef74  ./data/avalanche-outage-2down.json
 4ce6e2900d25185b84d00eaa8527d164959f0099c4237539178f9f2bcb70d625  ./data/avalanche-rule-equal-weights.json
 eecdba8dd1ac71719469d811b6d2c92b3f6b4ad843c517c6ebeb8be43b95b225  ./data/avalanche-rule.json
 d1f22a3c16998c3e44bdeb2e4b475bbe8f36168ef3675a07389127c6cc9c88b0  ./data/cdk-besu-one-without.json
@@ -55,6 +57,7 @@ a84de990a9b7e177db0c0b06e320c74a966fcbbae315df9123bca8ecee5c440d  ./data/rule-br
 3a793304879e740cfcb0d0f874b837897ae69059d0884fb320fc61e7e2f11e5a  ./data/rule-control.json
 9fe300bcbc3566c75ee7f6013c621530302ff66bfaf5bdb753ced04271160583  ./scripts/avax_create_chain.go
 008715c275a537da28492cfaf8cdaa7ba7b286a197c2dab446dbceaa1411bac6  ./scripts/avax_net.py
+9a8f96245ef1dee7c1d8a220557bd9d61711a65cc0551039ce69170bd04afc76  ./scripts/avax_outage.py
 9a811b7fb6510bff1dc65c6abef23410429de80cab54f800007be25eb4d20810  ./scripts/avax_rule.py
 7db40042c9867082d24f7d3571283e73b4008816d027b7998cfc9ab2b4d34bd0  ./scripts/banktoken.py
 421f5b42297ace0af09e5a9c9a5509a47e7c60c30a86b33f214bc73f5db5bb36  ./scripts/besu_net.sh

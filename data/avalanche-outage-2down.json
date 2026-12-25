@@ -1,0 +1,167 @@
+[
+ {
+  "utc": "2026-12-25T17:58:08Z",
+  "consensus": "snowman",
+  "validators_total": 4,
+  "validators_down": 2,
+  "down_nodes": [
+   "C",
+   "D"
+  ],
+  "planned_down_s": 30,
+  "rpc_via": "A",
+  "height_before": {
+   "A": 7,
+   "B": 7,
+   "C": 7,
+   "D": 7
+  },
+  "payment_accepted_by_up_node": true,
+  "payment_error": null,
+  "finalized_while_down": false,
+  "finalized_while_down_s": null,
+  "down_s": 30.2,
+  "finalized_after_resume_s": 2.0,
+  "total_pending_s": 32.2,
+  "up_node_block_advanced_while_down": false,
+  "height_after": {
+   "A": 8,
+   "B": 8,
+   "C": 8,
+   "D": 8
+  },
+  "recovered": true
+ },
+ {
+  "utc": "2026-12-25T17:58:40Z",
+  "consensus": "snowman",
+  "validators_total": 4,
+  "validators_down": 2,
+  "down_nodes": [
+   "C",
+   "D"
+  ],
+  "planned_down_s": 30,
+  "rpc_via": "A",
+  "height_before": {
+   "A": 8,
+   "B": 8,
+   "C": 8,
+   "D": 8
+  },
+  "payment_accepted_by_up_node": true,
+  "payment_error": null,
+  "finalized_while_down": false,
+  "finalized_while_down_s": null,
+  "down_s": 30.1,
+  "finalized_after_resume_s": 0.5,
+  "total_pending_s": 30.6,
+  "up_node_block_advanced_while_down": false,
+  "height_after": {
+   "A": 9,
+   "B": 9,
+   "C": 9,
+   "D": 9
+  },
+  "recovered": true
+ },
+ {
+  "utc": "2026-12-25T17:59:11Z",
+  "consensus": "snowman",
+  "validators_total": 4,
+  "validators_down": 2,
+  "down_nodes": [
+   "C",
+   "D"
+  ],
+  "planned_down_s": 30,
+  "rpc_via": "A",
+  "height_before": {
+   "A": 9,
+   "B": 9,
+   "C": 9,
+   "D": 9
+  },
+  "payment_accepted_by_up_node": true,
+  "payment_error": null,
+  "finalized_while_down": false,
+  "finalized_while_down_s": null,
+  "down_s": 30.1,
+  "finalized_after_resume_s": 0.5,
+  "total_pending_s": 30.6,
+  "up_node_block_advanced_while_down": false,
+  "height_after": {
+   "A": 10,
+   "B": 10,
+   "C": 10,
+   "D": 10
+  },
+  "recovered": true
+ },
+ {
+  "utc": "2026-12-25T17:59:42Z",
+  "consensus": "snowman",
+  "validators_total": 4,
+  "validators_down": 2,
+  "down_nodes": [
+   "C",
+   "D"
+  ],
+  "planned_down_s": 60,
+  "rpc_via": "A",
+  "height_before": {
+   "A": 10,
+   "B": 10,
+   "C": 10,
+   "D": 10
+  },
+  "payment_accepted_by_up_node": true,
+  "payment_error": null,
+  "finalized_while_down": false,
+  "finalized_while_down_s": null,
+  "down_s": 60.3,
+  "finalized_after_resume_s": 1.5,
+  "total_pending_s": 61.8,
+  "up_node_block_advanced_while_down": false,
+  "height_after": {
+   "A": 11,
+   "B": 11,
+   "C": 11,
+   "D": 11
+  },
+  "recovered": true
+ },
+ {
+  "utc": "2026-12-25T18:00:44Z",
+  "consensus": "snowman",
+  "validators_total": 4,
+  "validators_down": 2,
+  "down_nodes": [
+   "C",
+   "D"
+  ],
+  "planned_down_s": 60,
+  "rpc_via": "A",
+  "height_before": {
+   "A": 11,
+   "B": 11,
+   "C": 11,
+   "D": 11
+  },
+  "payment_accepted_by_up_node": true,
+  "payment_error": null,
+  "finalized_while_down": false,
+  "finalized_while_down_s": null,
+  "down_s": 60.3,
+  "finalized_after_resume_s": 0.5,
+  "total_pending_s": 60.8,
+  "up_node_block_advanced_while_down": false,
+  "height_after": {
+   "A": 12,
+   "B": 12,
+   "C": 12,
+   "D": 12
+  },
+  "recovered": true
+ }
+]

@@ -88,4 +88,12 @@ for i in (2,3,4,5):
        and S['Bank C down: Bank C node stopped, A pays B']['confirmed']
        and not S['operator down: operator node stopped, A pays B']['confirmed']
        and S['operator down: node started again, the same payment']['confirmed'])
+print('\nExtra. Avalanche L1 outage (Snowman consensus, 4 equal-weight validators)')
+A1=L('avalanche-outage-1down'); A2=L('avalanche-outage-2down')
+print(f"  1 of 4 down: {len(A1)} runs; finalize-while-down (s) {[r['finalized_while_down_s'] for r in A1]}")
+print(f"  2 of 4 down: {len(A2)} runs; finalize-while-down (s) {[r['finalized_while_down_s'] for r in A2]}")
+ok('1 of 4 down: every run recovered',all(r['recovered'] for r in A1) and len(A1)==5)
+ok('1 of 4 down, 60s window: finalized without the down node (proposer window reopened, self-healed)',all(r['finalized_while_down'] for r in A1 if r['planned_down_s']==60))
+ok('1 of 4 down, 30s window: not yet finalized while down, completed once the node resumed',all(not r['finalized_while_down'] and r['finalized_after_resume_s'] is not None for r in A1 if r['planned_down_s']==30))
+ok('2 of 4 down: never finalized while down (no quorum), only after a validator returned',all((not r['finalized_while_down']) and r['recovered'] for r in A2) and len(A2)==5)
 print('\n'+('ALL CHECKS PASS' if not bad else f'{len(bad)} FAILED: {bad}'))

@@ -12,7 +12,7 @@ Rebuild every number below, offline, with only Python: `python3 check.py`
 4. **Who can read it.** On plain Besu, Bank D's node returned the sender, receiver, amount and both balances of Bank A's payment. On Rayls, a payment made inside Bank A's ledger was not found on Bank B's ledger or on the Hub.
 5. **Same contract.** One compiled token gave the same deployed code, the same results and the same gas on Besu and on a Rayls ledger.
 6. **Extra: the list inside the chain rules (Avalanche L1).** After Bank D changed its own rule file, A, B and C went on to block 5 and D stayed at block 1, refusing their blocks.
-7. **Polygon CDK Besu (Besu layer only).** With the same allowlist file on every node, every node refused the unlisted account. With one validator missing the file, 5 of 5 payments confirmed through it. Polygon's runbook warns about exactly this and says to put the file on every node.
+7. **Polygon CDK Besu (Besu layer only).** With the same allowlist file on every node, every node refused the unlisted account. With one validator missing the file, 5 of 5 payments confirmed through it. Polygon's runbook warns about exactly this and says to put the file on every node. With two of four validators down for 30 seconds, three times, the longest gap between blocks was 99 to 120 seconds. The chain recovered each time.
 8. **Prividium Core.** Bank B and a caller with no login could not find Bank A's payment or read its balance. Bank A and the admin could. With the access API stopped, Bank A could not read or send, while the chain went on making blocks.
 9. **Paladin.** The operator, Bank A and Bank B held the payment. Bank C did not. The shared chain showed no amount and neither bank's address. With Bank C down, A still paid B. With the operator (the token's notary) down, the payment waited and confirmed after the restart.
 
@@ -61,16 +61,15 @@ No. The [Besu documentation](https://github.com/besu-eth/besu-docs/blob/main/doc
 
 ## Limits
 
-- Tests 6 to 8 cover the public, open-source parts only. Not tested: Agglayer, Prividium's admin and user apps, and Kaleido's hosted platform. Kaleido created Paladin, which is now an LF Decentralized Trust project, so Test 8 is a result about Paladin.
+- Tests 6 to 8 cover the public, open-source parts only. Not tested: Agglayer, Prividium's admin and user apps, and Kaleido's hosted platform. Paladin is an LF Decentralized Trust project whose [listed active maintainers](https://github.com/LFDT-Paladin/paladin/blob/main/MAINTAINERS.md) work at Kaleido, so Test 8 is a result about Paladin.
 - The files for Tests 7 and 8 hold one run each. I ran the Test 7 reading steps more than once while fixing the script, and the file keeps the last run. In both designs somebody can see more than the members: the admin in Test 7, the operator in Test 8. That is by design, and it is where an auditor would look.
-
 - One machine with four CPU cores. The networks shared it, and other work ran at the same time. The results show how each design behaves, not production speed.
 - Few runs per setting. Recovery times vary a lot between runs, so every run is listed.
 - Tests 2 and 3 are not a speed comparison. Each Rayls demo ledger is a single node. A production ledger or Hub needs its own redundancy, and a member whose own ledger stops is offline until it returns: Bank B confirmed 0 while it was down.
 - With the Hub down, only payments inside a bank's own ledger were tested. Payments between banks need the Hub.
 - "Bank B and the Hub could not find it" was checked with standard transaction and code lookups, not an attack.
 - In the Avalanche test, D did not get to propose an unlisted payment, because its rule file already put it out of step with the others.
-- Test accounts use the public Hardhat test keys. The networks were local and temporary.
+- Test accounts use the public Hardhat test keys, or throwaway keys made from a text label in the script (Tests 7 and 8). The networks were local and temporary.
 
 ## Versions
 

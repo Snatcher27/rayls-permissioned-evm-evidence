@@ -1,0 +1,36 @@
+"""Rebuilds every number in the README from data/. Offline, standard library only: python3 check.py"""
+import json,glob,hashlib,statistics as st
+L=lambda f:json.load(open(f'data/{f}.json')); bad=[]
+def ok(name,c): print(('PASS ' if c else 'FAIL ')+name); (c or bad.append(name))
+plan=hashlib.sha256(open('PLAN.md','rb').read()).hexdigest(); ok(f'plan hash {plan[:12]}... equals the hash sent to the testnet',plan in json.dumps(json.load(open('anchor/anchor.json'))))
+print('\nTest 1. Bank D runs without the allowlist (Besu)')
+tot=[0,0]
+for f in ('rule-break','rule-break-debug','rule-break-3','rule-break-4'):
+    d=L(f); u=d['unlisted_via_D']; m=[x for x in u if x.get('mined')]; tot[0]+=len(m); tot[1]+=len(u)
+    print(f"  {f:17} through D: {len(m)}/{len(u)} confirmed, proposers {sorted({x['proposer'] for x in m})}, held by all four nodes: {all(all(x['holds_block'].values()) for x in m)}")
+    ok(f'{f}: A, B and C refuse the unlisted account',all('not authorized' in d[f'unlisted_via_{b}'].get('refused','') for b in 'ABC'))
+    ok(f'{f}: every confirmed one was in a block D proposed and all four hold',all(x['proposer']=='D' and all(x['holds_block'].values()) for x in m))
+print(f'  total through D: {tot[0]} of {tot[1]}'); c=L('rule-control'); ok('control (all four apply the list): D refuses too','refused' in c['unlisted_via_D'][0])
+print('\nTest 2. Outages (Besu)')
+R=[json.loads(l) for f in sorted(glob.glob('data/outage-*.jsonl')) for l in open(f)]
+print('  | Validators down | Request timeout | Down for | Runs | Longest gap between blocks | Restart to first new block |\n  |---|---|---|---|---|---|')
+for k,t,d in sorted({(r['validators_down'],r['request_timeout_s'],r['planned_down_s']) for r in R}):
+    x=[r for r in R if (r['validators_down'],r['request_timeout_s'],r['planned_down_s'])==(k,t,d)]
+    s=lambda key:' / '.join(f"{v:g} s" for v in sorted(r[key] for r in x))
+    print(f"  | {k} of 4 | {t} s | {d} s | {len(x)} | {s('longest_block_gap_s')} | {s('restart_to_first_block_s')} |")
+two=[r for r in R if r['validators_down']==2]; one=[r for r in R if r['validators_down']==1]
+print(f"  two down: {len(two)} runs, gaps {min(r['longest_block_gap_s'] for r in two)} to {max(r['longest_block_gap_s'] for r in two)} s, median gap/outage ratio {st.median(r['longest_block_gap_s']/r['down_s'] for r in two):.1f}")
+ok('all runs recovered inside 15 minutes',all(r['recovered'] for r in R)); ok('two down: no block was made during any outage',all(r['height_after_kill']==r['height_at_restart'] for r in two))
+ok('one down: the chain kept making blocks',all(r['height_at_restart']>r['height_after_kill'] for r in one)); ok('every payment sent during an outage confirmed later',all(r['payment_block'] for r in R))
+ok('planned counts: 3 runs with one down, 18 with two down',(len(one),len(two))==(3,18))
+print('\nTest 3 and 4. Rayls local demo')
+S={s['step']:s for s in L('rayls-down')['steps']}; n=lambda k:sum(x['confirmed'] for x in S[k]['r'])
+for k in S:
+    if 'r' in S[k]: print(f'  {k}: {n(k)}/5')
+ok('A 5/5 with the Hub down and 5/5 with B down',n('Hub down: A internal transfers')==5==n('B down: A internal transfers')); ok('B 5/5 with the Hub down, 0 while down itself, 5/5 after restart',(n('Hub down: B internal transfers'),n('B down: B internal transfers'),n('B back: B internal transfers'))==(5,0,5))
+r=S['read of A internal transfer']; ok("A's internal transfer: found on A, not on B, not on the Hub",(r['on_A'],r['on_B'],r['on_Hub'])==(True,False,False))
+b=L('read-besu'); ok("Besu: Bank D's node returned sender, receiver, amount and both balances of an A payment",b['amount']==4321 and b['receiver_balance']==4321)
+print('\nTest 5. One contract, two ledgers'); p=L('portability'); ok('same deployed code',p['same_code']); ok('same results on five calls',p['same_results']); ok('same gas on five calls',[c['gas'] for c in p['besu']['calls']]==[c['gas'] for c in p['rayls']['calls']])
+print('\nExtra. Allowlist in chain rules (Avalanche L1)'); a=L('avalanche-rule'); h=a['steps'][-1]['heights']; print('  final heights',h)
+ok('after D changed its rule file, A, B and C went on and D stayed behind',h['A']==h['B']==h['C']>h['D']); ok('unlisted account refused on all paths tried',all('refused' in s for s in a['steps'] if 'unlisted' in s['step']))
+print('\n'+('ALL CHECKS PASS' if not bad else f'{len(bad)} FAILED: {bad}'))

@@ -1,0 +1,65 @@
+{
+ "net": "rule",
+ "utc": "2026-12-25T09:25:49Z",
+ "client": "besu/v26.12.0/linux-x86_64/openjdk-java-25",
+ "listed": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+ "unlisted": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+ "listed_via_A": {
+  "tx": "0x4b89fcae39eac71181f0c3362623f576992667cc383f351973cc3b75ba7d869c",
+  "mined": true,
+  "status": "0x1",
+  "block": 5,
+  "proposer": "A",
+  "holds_block": {
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true
+  }
+ },
+ "unlisted_via_A": {
+  "refused": "Sender account not authorized to send transactions",
+  "code": -32007
+ },
+ "unlisted_via_B": {
+  "refused": "Sender account not authorized to send transactions",
+  "code": -32007
+ },
+ "unlisted_via_C": {
+  "refused": "Sender account not authorized to send transactions",
+  "code": -32007
+ },
+ "unlisted_via_D": [
+  {
+   "tx": "0x83a5d2e64ef27b732520fa8bed4dd50f5ff1e8c06e7365ed5b52c373aad071b9",
+   "mined": true,
+   "status": "0x1",
+   "block": 8,
+   "proposer": "D",
+   "holds_block": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true
+   }
+  },
+  {
+   "tx": "0x30bc8e675860f148621f3deb43735fc324fcf827c7e99d43bb7026ce585956ad",
+   "mined": true,
+   "status": "0x1",
+   "block": 12,
+   "proposer": "D",
+   "holds_block": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true
+   }
+  },
+  {
+   "tx": "0x9d9567e07f7696103ef37dc1daf8aed2d1eceacef23ecd3c4f9f2b6571bfe80e",
+   "mined": false,
+   "waited_s": 20
+  }
+ ]
+}

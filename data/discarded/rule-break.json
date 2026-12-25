@@ -1,0 +1,29 @@
+{
+ "net": "rule",
+ "utc": "2026-12-25T09:24:54Z",
+ "client": "besu/v26.12.0/linux-x86_64/openjdk-java-25",
+ "listed": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+ "unlisted": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+ "listed_via_A": {
+  "refused": "Gas price below configured minimum gas price",
+  "code": -32009
+ },
+ "unlisted_via_A": {
+  "refused": "Gas price below configured minimum gas price",
+  "code": -32009
+ },
+ "unlisted_via_B": {
+  "refused": "Gas price below configured minimum gas price",
+  "code": -32009
+ },
+ "unlisted_via_C": {
+  "refused": "Gas price below configured minimum gas price",
+  "code": -32009
+ },
+ "unlisted_via_D": [
+  {
+   "refused": "Gas price below configured minimum gas price",
+   "code": -32009
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "utc": "2026-12-25T09:32:00Z",
+ "sent_through": "Bank A node",
+ "read_from": "Bank D node",
+ "tx": "0x917475cd114f17cf4e83a6eb7914a94fcf580452fbb8aa8e21d3436755da3cb8",
+ "sender": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+ "receiver": "0x000000000000000000000000000000000000beef",
+ "amount": 4321.0,
+ "sender_balance": 995679.0,
+ "receiver_balance": 4321.0
+}

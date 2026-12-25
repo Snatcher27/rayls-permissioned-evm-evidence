@@ -1,0 +1,184 @@
+{
+ "utc": "2026-12-25T09:34:26Z",
+ "clients": {
+  "A": {
+   "client": "1.2.2 (d2f372990fb102c7d0725925b4b36087bd3c87f2)",
+   "chain": "0x3039"
+  },
+  "B": {
+   "client": null,
+   "chain": null
+  },
+  "Hub": {
+   "client": "besu/v24.1.2/linux-x86_64/openjdk-java-17",
+   "chain": "0x539"
+  }
+ },
+ "steps": [
+  {
+   "utc": "2026-12-25T09:34:27Z",
+   "step": "deploy on A",
+   "address": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
+   "error": null,
+   "status": "0x1"
+  },
+  {
+   "utc": "2026-12-25T09:34:27Z",
+   "step": "mint on A",
+   "error": "TypeError",
+   "status": null
+  },
+  {
+   "utc": "2026-12-25T09:34:27Z",
+   "step": "deploy on B",
+   "address": null,
+   "error": "URLError",
+   "status": null
+  },
+  {
+   "utc": "2026-12-25T09:34:27Z",
+   "step": "mint on B",
+   "error": "URLError",
+   "status": null
+  },
+  {
+   "utc": "2026-12-25T09:34:27Z",
+   "step": "all up: A internal transfers",
+   "r": [
+    {
+     "confirmed": false,
+     "seconds": 0.01,
+     "error": "TypeError",
+     "tx": null
+    }
+   ]
+  },
+  {
+   "utc": "2026-12-25T09:34:27Z",
+   "step": "all up: B internal transfers",
+   "r": [
+    {
+     "confirmed": false,
+     "seconds": 0.0,
+     "error": "URLError",
+     "tx": null
+    }
+   ]
+  },
+  {
+   "utc": "2026-12-25T09:34:27Z",
+   "step": "read of A internal transfer",
+   "tx": null,
+   "on_A": false,
+   "on_B": false,
+   "on_Hub": false,
+   "balance_on_A": 0,
+   "code_on_Hub": "0x"
+  },
+  {
+   "utc": "2026-12-25T09:34:28Z",
+   "step": "Hub stopped",
+   "hub_answers": false
+  },
+  {
+   "utc": "2026-12-25T09:34:28Z",
+   "step": "Hub down: A internal transfers",
+   "r": [
+    {
+     "confirmed": false,
+     "seconds": 0.0,
+     "error": "TypeError",
+     "tx": null
+    }
+   ]
+  },
+  {
+   "utc": "2026-12-25T09:34:28Z",
+   "step": "Hub down: B internal transfers",
+   "r": [
+    {
+     "confirmed": false,
+     "seconds": 0.0,
+     "error": "URLError",
+     "tx": null
+    }
+   ]
+  },
+  {
+   "utc": "2026-12-25T09:34:32Z",
+   "step": "Hub started again",
+   "seconds": 3.7,
+   "height": 69
+  },
+  {
+   "utc": "2026-12-25T09:34:33Z",
+   "step": "B stopped",
+   "b_answers": false
+  },
+  {
+   "utc": "2026-12-25T09:34:33Z",
+   "step": "B down: A internal transfers",
+   "r": [
+    {
+     "confirmed": false,
+     "seconds": 0.01,
+     "error": "TypeError",
+     "tx": null
+    }
+   ]
+  },
+  {
+   "utc": "2026-12-25T09:34:33Z",
+   "step": "B down: B internal transfers",
+   "r": [
+    {
+     "confirmed": false,
+     "seconds": 0.0,
+     "error": "URLError",
+     "tx": null
+    }
+   ]
+  },
+  {
+   "utc": "2026-12-25T09:34:34Z",
+   "step": "B started again",
+   "seconds": 0.5
+  },
+  {
+   "utc": "2026-12-25T09:34:40Z",
+   "step": "B back: B internal transfers",
+   "r": [
+    {
+     "confirmed": false,
+     "seconds": 0.62,
+     "error": null,
+     "tx": "0x72dcaef4dfa129dd9358a1252fd8483c449601c20a11734bf14e1e49a7fa0b19"
+    },
+    {
+     "confirmed": false,
+     "seconds": 1.54,
+     "error": null,
+     "tx": "0x4cca6ab4a58fda867db63d53f27aee8e349b6b1b14a5f4c758f99c5782c181b6"
+    },
+    {
+     "confirmed": false,
+     "seconds": 2.05,
+     "error": null,
+     "tx": "0xadaa28f13b2154e5542e052824e9aa166aa1e9b8f1883f732c7f301b1cdf50ed"
+    },
+    {
+     "confirmed": false,
+     "seconds": 0.93,
+     "error": null,
+     "tx": "0x186bdf3047ae15fd64a005c14c2adf397d805672348408952d04586ba61a1276"
+    },
+    {
+     "confirmed": false,
+     "seconds": 1.55,
+     "error": null,
+     "tx": "0x546c3b9f493e81f927a8276c10464851b009096199751aa76bb0f7830cf69ad9"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "net": "r3",
+ "utc": "2026-12-25T09:31:17Z",
+ "client": "besu/v26.12.0/linux-x86_64/openjdk-java-25",
+ "listed": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+ "unlisted": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+ "listed_via_A": {
+  "tx": "0xe25b3899732e33faf678811ff1ade02f03b6d9bb029639bd500261000e480e93",
+  "mined": true,
+  "status": "0x1",
+  "block": 37,
+  "proposer": "B",
+  "holds_block": {
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true
+  }
+ },
+ "unlisted_via_A": {
+  "refused": "Sender account not authorized to send transactions",
+  "code": -32007
+ },
+ "unlisted_via_B": {
+  "refused": "Sender account not authorized to send transactions",
+  "code": -32007
+ },
+ "unlisted_via_C": {
+  "refused": "Sender account not authorized to send transactions",
+  "code": -32007
+ },
+ "unlisted_via_D": [
+  {
+   "tx": "0xbad2d6b0a0dc53e09bf4d2a39b75fd2e4c2d91028c8a2db669d0752e1047eb11",
+   "mined": true,
+   "status": "0x1",
+   "block": 39,
+   "proposer": "D",
+   "holds_block": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true
+   }
+  },
+  {
+   "tx": "0x210c73552ff5b92d96c367e306bf115a859075514ce728794ad085b617afce9e",
+   "mined": true,
+   "status": "0x1",
+   "block": 43,
+   "proposer": "D",
+   "holds_block": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true
+   }
+  },
+  {
+   "tx": "0x09baec6b9206dfac63cb24d64b48a805722c53c69ec987a4631c677675a979ac",
+   "mined": true,
+   "status": "0x1",
+   "block": 47,
+   "proposer": "D",
+   "holds_block": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true
+   }
+  },
+  {
+   "tx": "0xa8edbd88c3796d75c8486df9486fdfd7550fc4710551da29346074a9c7040bfc",
+   "mined": true,
+   "status": "0x1",
+   "block": 51,
+   "proposer": "D",
+   "holds_block": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true
+   }
+  },
+  {
+   "tx": "0xb070ab0516509b3159b6e6b895e170088d71d9c1cdeffa0bdc9e2bb72820310a",
+   "mined": true,
+   "status": "0x1",
+   "block": 55,
+   "proposer": "D",
+   "holds_block": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true
+   }
+  }
+ ]
+}

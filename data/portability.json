@@ -1,0 +1,103 @@
+{
+ "utc": "2026-12-25T09:41:22Z",
+ "bytecode_keccak": "91cdb42ab49b92615008afbfbc85e2badec2707442afc0c866d48482f32d3386",
+ "besu": {
+  "client": "besu/v26.12.0/linux-x86_64/openjdk-java-25",
+  "chain": "0x539",
+  "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "deploy_status": "0x1",
+  "deploy_gas": 351489,
+  "code_keccak": "99c16308008023a4ae001cbc1ea3b3962c434ca8667463183e2f6dec9b4a821e",
+  "code_bytes": 1382,
+  "calls": [
+   {
+    "call": "mint 1000",
+    "status": "0x1",
+    "gas": 68271,
+    "error": null,
+    "tx": "0x463b6fd01b81848ff72e00f60cbecd072925e611d0d0e73dfbf5f4ab52f44c87"
+   },
+   {
+    "call": "transfer 250",
+    "status": "0x1",
+    "gas": 53690,
+    "error": null,
+    "tx": "0xe080b3451a5151a3553bc00777fea3664cd21c620d8e6956057a8b10a58fcc98"
+   },
+   {
+    "call": "transfer more than the balance",
+    "status": "0x0",
+    "gas": 26375,
+    "error": null,
+    "tx": "0x9d3f7be12eafe3499ea415d4542d41184be331763fc7a4d22a97bf0452592ee2"
+   },
+   {
+    "call": "freeze account 2",
+    "status": "0x1",
+    "gas": 44268,
+    "error": null,
+    "tx": "0x588ad68f080cbac726958564cb04278a0839acc41bc1b6652b7dec9885c00d4c"
+   },
+   {
+    "call": "transfer from the frozen account",
+    "status": "0x0",
+    "gas": 24187,
+    "error": null,
+    "tx": "0x0daab325dc5049136854a774a316e98195266340ce8bc40a2efddad66f434471"
+   }
+  ],
+  "balance1": 750,
+  "balance2": 250
+ },
+ "rayls": {
+  "client": "1.2.2 (d2f372990fb102c7d0725925b4b36087bd3c87f2)",
+  "chain": "0x3039",
+  "address": "0x5133bbdfcca3eb4f739d599ee4ec45cbcd0e16c5",
+  "deploy_status": "0x1",
+  "deploy_gas": 351489,
+  "code_keccak": "99c16308008023a4ae001cbc1ea3b3962c434ca8667463183e2f6dec9b4a821e",
+  "code_bytes": 1382,
+  "calls": [
+   {
+    "call": "mint 1000",
+    "status": "0x1",
+    "gas": 68271,
+    "error": null,
+    "tx": "0xd5f0e2eb8e636eddb8e047407086a0bf81c806a0ce3ca5d86b154f103ce85cef"
+   },
+   {
+    "call": "transfer 250",
+    "status": "0x1",
+    "gas": 53690,
+    "error": null,
+    "tx": "0x8abfd7451d9014862e018a2676d6be44409aab44ab1b2ce23d9f92240600d7a9"
+   },
+   {
+    "call": "transfer more than the balance",
+    "status": "0x0",
+    "gas": 26375,
+    "error": null,
+    "tx": "0x092d32cdb5888beb9b96243549b514278267fe995c96c33892a58d535e61ab96"
+   },
+   {
+    "call": "freeze account 2",
+    "status": "0x1",
+    "gas": 44268,
+    "error": null,
+    "tx": "0x198d955058c8042618021d2a898f30c25c76ad9c74c9b6e338d63536daa644bf"
+   },
+   {
+    "call": "transfer from the frozen account",
+    "status": "0x0",
+    "gas": 24187,
+    "error": null,
+    "tx": "0xc31105a2680f99b6f516a911f54251602b4cf3442f5a50048e5ba5ffb22a2856"
+   }
+  ],
+  "balance1": 750,
+  "balance2": 250
+ },
+ "same_code": true,
+ "same_code_note": "issuer is an immutable, so it is part of the deployed code; both deploys use the same account",
+ "same_results": true
+}

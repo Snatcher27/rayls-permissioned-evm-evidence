@@ -1,0 +1,129 @@
+{
+ "utc": "2026-12-25T09:44:22Z",
+ "client": "v0.8.0",
+ "chain": "CMJeYBGCukNqLfFhCbkpsrQdFbcXU48S3ftEbWUYo23c87w4x",
+ "d_loosens_at": "2026-12-25T09:45:15Z",
+ "steps": [
+  {
+   "utc": "2026-12-25T09:44:22Z",
+   "step": "same rules: listed via A",
+   "heights": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 1
+   },
+   "tx": "0x2af4dd3a36aa9b4b0e168cd04297bc17c107af51dbf1b29330b8eaf22c0ed3c1",
+   "receipt_on": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true
+   }
+  },
+  {
+   "utc": "2026-12-25T09:44:23Z",
+   "step": "same rules: unlisted via A",
+   "heights": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 1
+   },
+   "refused": "cannot issue transaction from non-allow listed address: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+  },
+  {
+   "utc": "2026-12-25T09:44:23Z",
+   "step": "same rules: unlisted via D",
+   "heights": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 1
+   },
+   "refused": "cannot issue transaction from non-allow listed address: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+  },
+  {
+   "utc": "2026-12-25T09:45:18Z",
+   "step": "D switched off its list: unlisted via A",
+   "heights": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 1
+   },
+   "refused": "cannot issue transaction from non-allow listed address: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+  },
+  {
+   "utc": "2026-12-25T09:45:18Z",
+   "step": "D switched off its list: unlisted via D #1",
+   "heights": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 1
+   },
+   "refused": "cannot issue transaction from non-allow listed address: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+  },
+  {
+   "utc": "2026-12-25T09:45:18Z",
+   "step": "D switched off its list: unlisted via D #2",
+   "heights": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 1
+   },
+   "refused": "cannot issue transaction from non-allow listed address: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+  },
+  {
+   "utc": "2026-12-25T09:45:18Z",
+   "step": "D switched off its list: unlisted via D #3",
+   "heights": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 1
+   },
+   "refused": "cannot issue transaction from non-allow listed address: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+  },
+  {
+   "utc": "2026-12-25T09:45:30Z",
+   "step": "D switched off its list: listed via A",
+   "heights": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 1
+   },
+   "tx": "0xe77f4d44c1921733dd3b2385f54f31d794c5f6de1b903a08ba08c3d1bac584ab",
+   "receipt_on": {
+    "A": false,
+    "B": false,
+    "C": false,
+    "D": false
+   }
+  },
+  {
+   "utc": "2026-12-25T09:45:30Z",
+   "step": "D switched off its list: listed via B",
+   "heights": {
+    "A": 1,
+    "B": 1,
+    "C": 1,
+    "D": 1
+   },
+   "refused": "nonce too low: next nonce 2, tx nonce 1"
+  }
+ ],
+ "later_check": {
+  "utc": "2026-12-25T09:46:00Z",
+  "heights": {
+   "A": 2,
+   "B": 2,
+   "C": 2,
+   "D": 1
+  }
+ },
+ "weights": "A 20, B 20, C 20, D 20"
+}

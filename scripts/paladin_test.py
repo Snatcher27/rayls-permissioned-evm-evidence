@@ -8,7 +8,7 @@ F=lambda n,ins,outs=[]:dict(type='function',name=n,inputs=ins,outputs=outs,state
 ABI=[F('mint',[i('to',S),i('amount',U),i('data','bytes')]),F('transfer',[i('to',S),i('amount',U),i('data','bytes')]),dict(F('balanceOf',[i('account',S)],[i('totalStates',U),i('totalBalance',U),i('overflow','bool')]),stateMutability='view')]
 CON=dict(type='constructor',inputs=[i('name',S),i('symbol',S),i('notary',S),i('notaryMode',S),dict(name='options',type='tuple',components=[dict(name='basic',type='tuple',components=[i('restrictMint','bool'),i('allowBurn','bool'),i('allowLock','bool')])])])
 out=dict(utc=utc(),image='lfdecentralizedtrust/paladin@sha256:2ed4b235b5613cc873ee2d9a64152caafed38280a10e15d3bd0b241b9f3f82f9',steps=[])
-def step(n,**k): out['steps'].append(dict(utc=utc(),step=n,**k)); json.dump(out,open('../data/paladin.json','w'),indent=1); print(n,json.dumps(k)[:420],flush=True)
+def step(n,**k): out['steps'].append(dict(utc=utc(),step=n,**k)); json.dump(out,open(DATA,'w'),indent=1); print(n,json.dumps(k)[:420],flush=True)
 def wait(n,tx,s=30):
     t=time.time()
     while time.time()-t<s:
@@ -42,7 +42,7 @@ if sys.argv[1]=='read':
     c=rpc(B,'eth_getTransactionByHash',[H]); rc=rpc(B,'eth_getTransactionReceipt',[H]); blob=(c['input']+json.dumps(rc['logs'])+c['from']).lower()
     step('what any member reads on the shared Besu chain',tx=H,token_contract=T,submitted_by=c['from'],amount_visible=hex(432123)[2:].rjust(64,'0') in blob,payer_address_visible=ids[2][2:].lower() in blob,payee_address_visible=ids[3][2:].lower() in blob,operator_address_visible=ids[1][2:].lower() in blob)
 else:
-    out=json.load(open('../data/paladin.json')); T=[s for s in out['steps'] if s['step'].startswith('deploy')][-1]['token']
+    out=json.load(open(DATA)); T=[s for s in out['steps'] if s['step'].startswith('deploy')][-1]['token']
     who,key=int(sys.argv[1]),sys.argv[2]
     pay(0,f'{key}: before, all up',30); dk('stop','-t','3',f'paladin-{who}'); t=pay(0,f'{key}: {NM[who]} node stopped, A pays B',30); dk('start',f'paladin-{who}'); u=up(who)
     if not out['steps'][-1]['confirmed']:

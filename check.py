@@ -12,7 +12,7 @@ for f in ('rule-break','rule-break-debug','rule-break-3','rule-break-4'):
     ok(f'{f}: every confirmed one was in a block D proposed and all four hold',all(x['proposer']=='D' and all(x['holds_block'].values()) for x in m))
 print(f'  total through D: {tot[0]} of {tot[1]}'); c=L('rule-control'); ok('control (all four apply the list): D refuses too','refused' in c['unlisted_via_D'][0])
 print('\nTest 2. Outages (Besu)')
-R=[json.loads(l) for f in sorted(glob.glob('data/outage-*.jsonl')) for l in open(f)]
+R=[json.loads(l) for f in sorted(glob.glob('data/outage-*.jsonl')) if 'restart-all' not in f for l in open(f)]
 print('  | Validators down | Request timeout | Down for | Runs | Longest gap between blocks | Restart to first new block |\n  |---|---|---|---|---|---|')
 for k,t,d in sorted({(r['validators_down'],r['request_timeout_s'],r['planned_down_s']) for r in R}):
     x=[r for r in R if (r['validators_down'],r['request_timeout_s'],r['planned_down_s'])==(k,t,d)]
@@ -47,4 +47,36 @@ print('\nTest 8. Paladin'); S={s['step']:s for s in L('paladin')['steps']}
 ok('payment is on the nodes of the operator, A and B, not C',[S[f'{w}: records on its own node']['holds_the_payment'] for w in ('operator','Bank A','Bank B','Bank C')]==[True,True,True,False])
 x=S['what any member reads on the shared Besu chain']; ok('shared chain: no amount, no payer or payee address; the operator address is there',(x['amount_visible'],x['payer_address_visible'],x['payee_address_visible'],x['operator_address_visible'])==(False,False,False,True))
 ok('Bank C down: A still pays B',S['Bank C down: Bank C node stopped, A pays B']['confirmed']); ok('operator down: the payment waits, then confirms after the restart',(S['operator down: operator node stopped, A pays B']['confirmed'],S['operator down: node started again, the same payment']['confirmed'])==(False,True))
+print('\nTest 9. Rayls between two banks, Enygma')
+P=L('rayls-between-pay')['steps']; pays=[s for s in P if 'pays' in s['step']]
+print(f"  {len(pays)} payments, arrival seconds {sorted(s['arrival_seconds'] for s in pays)}")
+ok('every bank-to-bank payment was accepted and arrived',all(s['accepted_on_sender_ledger'] and s['arrived'] for s in pays))
+ok('each arrived within 15 s',all(s['arrival_seconds']<15 for s in pays))
+F={s['step']:s for s in L('rayls-between-freeze')['steps']}
+ok('operator froze B and both chains saw it',F['operator freezes B']['seen_on_A'] and F['operator freezes B']['seen_on_B'])
+ok('frozen: A->B and B->A both refused with ParticipantNotActive',all(not F[k]['accepted_on_sender_ledger'] and 'ParticipantNotActive' in F[k]['reason'] for k in ('frozen: A pays B','frozen: B pays A')))
+ok('frozen: payments inside B and inside A still 5/5',F['frozen: payments inside B']['confirmed']==5==F['frozen: payments inside A']['confirmed'])
+ok('after unfreeze: A->B and B->A arrive again',F['after: A pays B']['arrived'] and F['after: B pays A']['arrived'])
+W=L('rayls-who-sees'); ch=W['chains']
+ok('Hub shows no amount in clear; A and B do on their own ledgers',ch['Hub']['amount_in_clear'] is False and ch['A']['amount_in_clear'] and ch['B']['amount_in_clear'])
+ok('Hub events carry both bank chain ids',all(ch['Hub']['bank_chain_ids_in_events'].values()))
+od=W['operator']['data'][0]; ok('operator decrypts sender, receiver and amount',od['amount']=='1003000000000000000000' and od['sourceChainId']=='12345' and od['destinationChainId']=='12346')
+print('\nTest 10. Rayls with the Hub down and with Bank B down')
+for f in ('rayls-between-hubdown','rayls-between-bdown'):
+    d=[s for s in L(f)['steps'] if 'while it is down' in s['step']]; print(f"  {f[14:]}: {len(d)} runs, down {sorted(s['down_s'] for s in d)} s")
+    ok(f'{f[14:]}: every payment accepted on A, 5/5 internal, and arrived',all(s['accepted_on_A'] and s['payments_inside_A']==5 and s['arrived'] for s in d))
+print('\nTest 11. Besu, all four validators restarted'); RA=[json.loads(l) for l in open('data/outage-restart-all.jsonl')]
+print(f"  {len(RA)} runs, first block after restart {sorted(r['restart_to_first_block_s'] for r in RA)} s")
+ok('restart-all: every run restarted all four and recovered',len(RA)==6 and all(r['restarted']=='all four' and r['recovered'] for r in RA))
+print('\nTest 12. Contract-level allowlist on Bank D (no node allowlist)'); CR=L('contract-rule')
+ok("node allowlist still on A (sanity)",CR['node_allowlist_still_active_on_A'].get('code')==-32007)
+ok('five token payments from an unlisted account through D: none moved tokens',all(not x['succeeded'] and x['tokens_moved']==0 for x in CR['unlisted_via_D']))
+ok('control: once the contract approves the account, the same path succeeds',CR['control_same_account_approved_again']['succeeded'])
+ok('balances identical on all four nodes',len(set(CR['balance_after_on_each_node']))==1)
+print('\nTest 13. Prividium Core, repeated runs')
+for i in (2,3,4,5):
+    S={s['step']:s for s in L(f'prividium-core-run{i}')['steps']}
+    seen=[S[f'{w} asks for the payment']['found'] for w in ('A','admin','B','no login')]
+    sub='error' in S['B submits a payment signed by A']
+    ok(f'run{i}: A and admin see the payment, B and no-login do not, and B cannot send as A',seen==[True,True,False,False] and sub)
 print('\n'+('ALL CHECKS PASS' if not bad else f'{len(bad)} FAILED: {bad}'))

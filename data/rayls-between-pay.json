@@ -1,0 +1,79 @@
+{
+ "utc": "2026-12-25T13:16:17Z",
+ "token_A": "0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057",
+ "resource_id": "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563",
+ "steps": [
+  {
+   "utc": "2026-12-25T13:16:17Z",
+   "step": "A pays B",
+   "frm": "A",
+   "to": "B",
+   "amount": 1001,
+   "tx": "0xc4016edf6828d0d8bec750aee2bbe11e3b2f18acde6dd1ae90b8e3929556df11",
+   "accepted_on_sender_ledger": true,
+   "sender_seconds": 1.58,
+   "arrived": true,
+   "arrival_seconds": 9.2
+  },
+  {
+   "utc": "2026-12-25T13:16:27Z",
+   "step": "A pays B",
+   "frm": "A",
+   "to": "B",
+   "amount": 1002,
+   "tx": "0x8d9e719c500a3adf8b1f894606ec2ebf93b9723b4cdaa76a265e45262e9d13d0",
+   "accepted_on_sender_ledger": true,
+   "sender_seconds": 0.62,
+   "arrived": true,
+   "arrival_seconds": 8.2
+  },
+  {
+   "utc": "2026-12-25T13:16:35Z",
+   "step": "A pays B",
+   "frm": "A",
+   "to": "B",
+   "amount": 1003,
+   "tx": "0x68b5ce59e4e957d1ce88992446194e03551eb0cb58120499dc0aee106c6c4880",
+   "accepted_on_sender_ledger": true,
+   "sender_seconds": 1.03,
+   "arrived": true,
+   "arrival_seconds": 9.5
+  },
+  {
+   "utc": "2026-12-25T13:16:44Z",
+   "step": "A pays B",
+   "frm": "A",
+   "to": "B",
+   "amount": 1004,
+   "tx": "0x30a4ea6237994b2f9bb90e22ee544decaf5e552ace2994fe1de6450ec2c6dc20",
+   "accepted_on_sender_ledger": true,
+   "sender_seconds": 1.03,
+   "arrived": true,
+   "arrival_seconds": 6.5
+  },
+  {
+   "utc": "2026-12-25T13:16:51Z",
+   "step": "A pays B",
+   "frm": "A",
+   "to": "B",
+   "amount": 1005,
+   "tx": "0xcad7768eba43bcc76ebad2172d93ba2864b3a2c44e3c68cac29dca3bb3617051",
+   "accepted_on_sender_ledger": true,
+   "sender_seconds": 1.15,
+   "arrived": true,
+   "arrival_seconds": 8.1
+  },
+  {
+   "utc": "2026-12-25T13:16:59Z",
+   "step": "B pays A",
+   "frm": "B",
+   "to": "A",
+   "amount": 7,
+   "tx": "0xbac7f582187e0a645cf6e7e5a9cc15b3f3ad50c3007eab7006d65734b0aab65f",
+   "accepted_on_sender_ledger": true,
+   "sender_seconds": 0.93,
+   "arrived": true,
+   "arrival_seconds": 8.2
+  }
+ ]
+}

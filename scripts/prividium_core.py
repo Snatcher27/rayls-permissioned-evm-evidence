@@ -3,6 +3,8 @@ import sys,json,time,urllib.request,urllib.error
 from eth_account import Account
 from eth_account.messages import encode_defunct
 from lib import utc,rpc as node
+import os
+DATA=os.environ.get('DATA','../data/prividium-core.json')
 API,NP=sys.argv[1],int(sys.argv[2]); op=urllib.request.build_opener(urllib.request.ProxyHandler({}))
 def http(path,body=None,tok=None,method=None):
     h={'content-type':'application/json'}; h.update({'authorization':'Bearer '+tok} if tok else {})
@@ -32,8 +34,8 @@ def tx(ac,to,v,data='0x',gas=21000):
     if data!='0x': d['data']=data
     return '0x'+bytes(ac.sign_transaction(d).raw_transaction).hex()
 out=dict(utc=utc(),node=node(NP,'web3_clientVersion'),steps=[])
-if sys.argv[3]=='outage': out=json.load(open('../data/prividium-core.json'))
-def step(n,**k): out['steps'].append(dict(utc=utc(),step=n,**k)); json.dump(out,open('../data/prividium-core.json','w'),indent=1); print(n,json.dumps(k)[:330],flush=True)
+if sys.argv[3]=='outage': out=json.load(open(DATA))
+def step(n,**k): out['steps'].append(dict(utc=utc(),step=n,**k)); json.dump(out,open(DATA,'w'),indent=1); print(n,json.dumps(k)[:330],flush=True)
 if __name__=='__main__':
     phase=sys.argv[3]
     if phase=='setup':

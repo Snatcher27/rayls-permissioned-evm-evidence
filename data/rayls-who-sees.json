@@ -1,0 +1,68 @@
+{
+ "payment": {
+  "utc": "2026-12-25T13:16:35Z",
+  "step": "A pays B",
+  "frm": "A",
+  "to": "B",
+  "amount": 1003,
+  "tx": "0x68b5ce59e4e957d1ce88992446194e03551eb0cb58120499dc0aee106c6c4880",
+  "accepted_on_sender_ledger": true,
+  "sender_seconds": 1.03,
+  "arrived": true,
+  "arrival_seconds": 9.5
+ },
+ "search_window_s": [
+  -1,
+  12
+ ],
+ "chains": {
+  "A": {
+   "blocks": [
+    841,
+    866
+   ],
+   "transactions": 2,
+   "amount_in_clear": true,
+   "payer_and_payee_wallet_found": true
+  },
+  "B": {
+   "blocks": [
+    843,
+    866
+   ],
+   "transactions": 2,
+   "amount_in_clear": true,
+   "payer_and_payee_wallet_found": true
+  },
+  "Hub": {
+   "blocks": [
+    490,
+    503
+   ],
+   "transactions": 8,
+   "amount_in_clear": false,
+   "payer_and_payee_wallet_found": true,
+   "bank_chain_ids_in_events": {
+    "12345": true,
+    "12346": true
+   }
+  }
+ },
+ "operator": {
+  "data": [
+   {
+    "messageId": "a349d1d9-c2a1-4268-93af-179cb1098b08",
+    "createdAt": "2026-12-25 13:16:43.065565 +0000 UTC",
+    "sourceChainId": "12345",
+    "sourceAddress": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "destinationChainId": "12346",
+    "destinationAddress": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "amount": "1003000000000000000000",
+    "tokenSymbol": "TDEP"
+   }
+  ],
+  "total": 1,
+  "limit": 10,
+  "page": 1
+ }
+}

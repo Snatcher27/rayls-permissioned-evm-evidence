@@ -1,0 +1,57 @@
+{
+ "net": "crule",
+ "utc": "2026-12-25T13:06:31Z",
+ "client": "besu/v26.12.0/linux-x86_64/openjdk-java-25",
+ "token": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+ "balance_before": 1000,
+ "node_allowlist_still_active_on_A": {
+  "code": -32007,
+  "message": "Sender account not authorized to send transactions"
+ },
+ "unlisted_via_D": [
+  {
+   "error": null,
+   "in_block": true,
+   "tx": "0x2ca6c70fb15ee23b81be4ec4a74916d7356cb6b3a2c67ae14f35fac1ae199699",
+   "succeeded": false,
+   "tokens_moved": 0
+  },
+  {
+   "error": null,
+   "in_block": true,
+   "tx": "0x7cad798260a5bb0d92390ed56ed4e7a912ffddd12b54dfb8d7e1c6872af5ddde",
+   "succeeded": false,
+   "tokens_moved": 0
+  },
+  {
+   "error": null,
+   "in_block": true,
+   "tx": "0xff06831b41072e6ca8ddb87d4d62356104ad28770cb2d72802f150d8c06d0275",
+   "succeeded": false,
+   "tokens_moved": 0
+  },
+  {
+   "error": null,
+   "in_block": true,
+   "tx": "0x8f7c6f35277d3e90bc9168f92f4d7fecc9ddf886c9eef2dd62680412f548421a",
+   "succeeded": false,
+   "tokens_moved": 0
+  },
+  {
+   "error": null,
+   "in_block": true,
+   "tx": "0x181938bbee35714c1e2d3116e3cc93125f3619839af98173e85b46f5184097af",
+   "succeeded": false,
+   "tokens_moved": 0
+  }
+ ],
+ "control_same_account_approved_again": {
+  "succeeded": true
+ },
+ "balance_after_on_each_node": [
+  990,
+  990,
+  990,
+  990
+ ]
+}

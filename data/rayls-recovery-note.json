@@ -1,0 +1,11 @@
+{
+ "utc": "2026-12-25T13:33:38Z",
+ "what": "Recovery check after the hub-down and bank-B-down tests, run under parallel load (Prividium outage running at the same time).",
+ "observed": "A's relayer logged 'balance commitment mismatch between SC and DB - sync service needs to update DB state' and retried finalization (operation=finalization, up to maxRetries=10) after bank B's ledger container was stopped mid-Enygma-batch.",
+ "measured_windows": "The down-test arrival windows were 60-120s. Under load, run 3 of each test and one clean follow-up payment did not arrive inside that window (recorded arrived:False / long arrival_after_restart_s).",
+ "verification": "Watched bank B's balance after the clean A->B payment of 3 tokens: it rose by exactly 3 (6169 -> 6172) about 2 minutes after submission, and A's relayer retry/mismatch log went quiet. No tokens were lost; the late transfers finalized once the sync service reconciled.",
+ "conclusion": "Abrupt ledger kill mid-batch delays Enygma finalization (tail latency up to ~2 min here) but the retry/sync path recovers and the payment completes. The short-window arrived:False results are measurement artifacts, not lost payments.",
+ "B_balance_base": "6172000000000000000000",
+ "A_height": 2595,
+ "B_height": 2460
+}

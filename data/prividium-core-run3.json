@@ -1,0 +1,172 @@
+{
+ "utc": "2026-12-25T13:21:12Z",
+ "node": "besu/v26.12.0/linux-x86_64/openjdk-java-25",
+ "steps": [
+  {
+   "utc": "2026-12-25T13:21:12Z",
+   "step": "A sends its own payment",
+   "http": 200,
+   "result": "0x0b5993c69536d07711e2db0786eee86b275ecf94de3081957e7884ad4d938869"
+  },
+  {
+   "utc": "2026-12-25T13:21:18Z",
+   "step": "control: the node itself has it, without the access layer",
+   "found": true,
+   "mined": true
+  },
+  {
+   "utc": "2026-12-25T13:21:18Z",
+   "step": "A asks for the payment",
+   "http": 200,
+   "found": true,
+   "error": null
+  },
+  {
+   "utc": "2026-12-25T13:21:18Z",
+   "step": "A asks for A's balance",
+   "http": 200,
+   "answered": true,
+   "error": null
+  },
+  {
+   "utc": "2026-12-25T13:21:18Z",
+   "step": "A asks for A's payment count",
+   "http": 200,
+   "answered": true,
+   "value": "0x2",
+   "error": null
+  },
+  {
+   "utc": "2026-12-25T13:21:18Z",
+   "step": "B asks for the payment",
+   "http": 200,
+   "found": false,
+   "error": null
+  },
+  {
+   "utc": "2026-12-25T13:21:18Z",
+   "step": "B asks for A's balance",
+   "http": 200,
+   "answered": false,
+   "error": {
+    "message": "Forbidden",
+    "code": -32001
+   }
+  },
+  {
+   "utc": "2026-12-25T13:21:18Z",
+   "step": "B asks for A's payment count",
+   "http": 200,
+   "answered": false,
+   "value": null,
+   "error": {
+    "message": "Forbidden",
+    "code": -32001
+   }
+  },
+  {
+   "utc": "2026-12-25T13:21:18Z",
+   "step": "no login asks for the payment",
+   "http": 200,
+   "found": false,
+   "error": {
+    "message": "Authentication required: send an X-API-Key header or a session token",
+    "code": -32090
+   }
+  },
+  {
+   "utc": "2026-12-25T13:21:18Z",
+   "step": "no login asks for A's balance",
+   "http": 200,
+   "answered": false,
+   "error": {
+    "message": "Authentication required: send an X-API-Key header or a session token",
+    "code": -32090
+   }
+  },
+  {
+   "utc": "2026-12-25T13:21:18Z",
+   "step": "no login asks for A's payment count",
+   "http": 200,
+   "answered": false,
+   "value": null,
+   "error": {
+    "message": "Authentication required: send an X-API-Key header or a session token",
+    "code": -32090
+   }
+  },
+  {
+   "utc": "2026-12-25T13:21:18Z",
+   "step": "admin asks for the payment",
+   "http": 200,
+   "found": true,
+   "error": null
+  },
+  {
+   "utc": "2026-12-25T13:21:18Z",
+   "step": "admin asks for A's balance",
+   "http": 200,
+   "answered": true,
+   "error": null
+  },
+  {
+   "utc": "2026-12-25T13:21:18Z",
+   "step": "admin asks for A's payment count",
+   "http": 200,
+   "answered": true,
+   "value": "0x2",
+   "error": null
+  },
+  {
+   "utc": "2026-12-25T13:21:18Z",
+   "step": "B asks for the block that holds it, with full transactions",
+   "http": 200,
+   "transactions_shown": 0,
+   "contains_payment": false,
+   "error": null
+  },
+  {
+   "utc": "2026-12-25T13:21:18Z",
+   "step": "B submits a payment signed by A",
+   "http": 200,
+   "error": {
+    "message": "Forbidden",
+    "code": -32001
+   }
+  },
+  {
+   "utc": "2026-12-25T13:21:18Z",
+   "step": "no login: submits a payment signed by A",
+   "http": 200,
+   "error": {
+    "message": "Authentication required: send an X-API-Key header or a session token",
+    "code": -32090
+   }
+  },
+  {
+   "utc": "2026-12-25T13:22:32Z",
+   "step": "access API stopped",
+   "A_can_read": false,
+   "A_can_send": false,
+   "A_error": "URLError",
+   "chain_still_makes_blocks": true
+  },
+  {
+   "utc": "2026-12-25T13:22:36Z",
+   "step": "access API started again, same login token",
+   "seconds": 4.2,
+   "A_can_read": true,
+   "A_can_send": true
+  },
+  {
+   "utc": "2026-12-25T13:22:43Z",
+   "step": "the one node behind the API stopped",
+   "A_can_read": false,
+   "A_can_send": false,
+   "A_error": {
+    "code": -32603,
+    "message": "Internal error"
+   }
+  }
+ ]
+}

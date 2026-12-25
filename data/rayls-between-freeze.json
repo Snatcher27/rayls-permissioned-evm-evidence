@@ -1,0 +1,97 @@
+{
+ "utc": "2026-12-25T13:18:12Z",
+ "token_A": "0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057",
+ "resource_id": "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563",
+ "steps": [
+  {
+   "utc": "2026-12-25T13:18:12Z",
+   "step": "before: A pays B",
+   "frm": "A",
+   "to": "B",
+   "amount": 11,
+   "tx": "0x21983f038c945beb626b303f545f7ac951eb741c589448779b0b667e7b806215",
+   "accepted_on_sender_ledger": true,
+   "sender_seconds": 1.65,
+   "arrived": true,
+   "arrival_seconds": 7.7
+  },
+  {
+   "utc": "2026-12-25T13:18:23Z",
+   "step": "operator freezes B",
+   "tx": "0xb31f81e7d063be55ac71d95838ff69b19c78a8ceb5e59420c492874c4834f61c",
+   "seen_on_A": true,
+   "seen_on_B": true,
+   "seconds": 3.9
+  },
+  {
+   "utc": "2026-12-25T13:18:23Z",
+   "step": "frozen: A pays B",
+   "frm": "A",
+   "to": "B",
+   "amount": 12,
+   "refused_on": "A's ledger",
+   "reason": "ParticipantStorageReplicaV1__ParticipantNotActive(uint256)",
+   "tx": "0xf0068eaace8ab1b750590818588b83068ad1c6270e9eebeaadf46566781b84e2",
+   "accepted_on_sender_ledger": false,
+   "sender_seconds": 0.93,
+   "sender_balance_unchanged": true
+  },
+  {
+   "utc": "2026-12-25T13:18:24Z",
+   "step": "frozen: B pays A",
+   "frm": "B",
+   "to": "A",
+   "amount": 13,
+   "refused_on": "B's ledger",
+   "reason": "ParticipantStorageReplicaV1__ParticipantNotActive(uint256)",
+   "tx": "0xbd054a28565244634a9e569c6ea1491066562643f1151021757dc225495acf4a",
+   "accepted_on_sender_ledger": false,
+   "sender_seconds": 0.93,
+   "sender_balance_unchanged": true
+  },
+  {
+   "utc": "2026-12-25T13:18:31Z",
+   "step": "frozen: payments inside B",
+   "confirmed": 5,
+   "of": 5
+  },
+  {
+   "utc": "2026-12-25T13:18:36Z",
+   "step": "frozen: payments inside A",
+   "confirmed": 5,
+   "of": 5
+  },
+  {
+   "utc": "2026-12-25T13:18:41Z",
+   "step": "operator unfreezes B",
+   "tx": "0x81851e8c04d78b23aed08d63302e02bde9bbf99f57ca5e36d7102e07de45e807",
+   "seen_on_A": true,
+   "seen_on_B": true,
+   "seconds": 4.2
+  },
+  {
+   "utc": "2026-12-25T13:18:41Z",
+   "step": "after: A pays B",
+   "frm": "A",
+   "to": "B",
+   "amount": 14,
+   "tx": "0x79561d1540e611895b8710a8f8abc6cfcb8335c271451963f9e1b8ee65b5390b",
+   "accepted_on_sender_ledger": true,
+   "sender_seconds": 1.24,
+   "arrived": true,
+   "arrival_seconds": 6.7
+  },
+  {
+   "utc": "2026-12-25T13:18:47Z",
+   "step": "after: B pays A",
+   "frm": "B",
+   "to": "A",
+   "amount": 15,
+   "tx": "0x86d9c23d0e20301fd871cd2835f14235a463b2cd6095403e6e6869ea4f892f4b",
+   "accepted_on_sender_ledger": true,
+   "sender_seconds": 1.03,
+   "arrived": true,
+   "arrival_seconds": 9.2
+  }
+ ]
+}

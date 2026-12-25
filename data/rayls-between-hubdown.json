@@ -1,0 +1,76 @@
+{
+ "utc": "2026-12-25T13:19:27Z",
+ "token_A": "0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057",
+ "resource_id": "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563",
+ "steps": [
+  {
+   "utc": "2026-12-25T13:20:20Z",
+   "step": "hubdown: A pays B while it is down",
+   "run": 1,
+   "accepted_on_A": true,
+   "sender_seconds": 0.64,
+   "payments_inside_A": 5,
+   "down_s": 31.3,
+   "arrived": true,
+   "arrival_after_restart_s": 22.3
+  },
+  {
+   "utc": "2026-12-25T13:20:20Z",
+   "step": "after: a new payment A to B",
+   "frm": "A",
+   "to": "B",
+   "amount": 2,
+   "tx": "0xe466f5970a8ed8321be0595e1c4cc2f2e555dfa9c1a1c7d81aa9c2dd17c01880",
+   "accepted_on_sender_ledger": true,
+   "sender_seconds": 1.37,
+   "arrived": true,
+   "arrival_seconds": 16.6
+  },
+  {
+   "utc": "2026-12-25T13:21:24Z",
+   "step": "hubdown: A pays B while it is down",
+   "run": 2,
+   "accepted_on_A": true,
+   "sender_seconds": 0.63,
+   "payments_inside_A": 5,
+   "down_s": 30.2,
+   "arrived": true,
+   "arrival_after_restart_s": 16.7
+  },
+  {
+   "utc": "2026-12-25T13:21:24Z",
+   "step": "after: a new payment A to B",
+   "frm": "A",
+   "to": "B",
+   "amount": 2,
+   "tx": "0x0a02c0451789b175b44688edc8460f71979fca592b3daa5e85cfbfc392431672",
+   "accepted_on_sender_ledger": true,
+   "sender_seconds": 1.24,
+   "arrived": true,
+   "arrival_seconds": 10.0
+  },
+  {
+   "utc": "2026-12-25T13:23:36Z",
+   "step": "hubdown: A pays B while it is down",
+   "run": 3,
+   "accepted_on_A": true,
+   "sender_seconds": 0.93,
+   "payments_inside_A": 5,
+   "down_s": 30.4,
+   "arrived": true,
+   "arrival_after_restart_s": 91.8
+  },
+  {
+   "utc": "2026-12-25T13:23:36Z",
+   "step": "after: a new payment A to B",
+   "frm": "A",
+   "to": "B",
+   "amount": 2,
+   "tx": "0x26e85b0803d41f1805e8f75aff41ee7bb33c7abf78e46063b288c54c78bc55f8",
+   "accepted_on_sender_ledger": true,
+   "sender_seconds": 0.83,
+   "arrived": true,
+   "arrival_seconds": 8.1
+  }
+ ]
+}

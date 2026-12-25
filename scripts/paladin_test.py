@@ -1,7 +1,8 @@
 """Test 8. Noto private token on four Paladin nodes: 1 operator (issuer and notary), 2 Bank A, 3 Bank B, 4 Bank C."""
-import json,time,subprocess
+import json,time,subprocess,os
 from pal import p
 from lib import utc,rpc
+DATA=os.environ.get('DATA','../data/paladin.json')
 B=9211; S='string'; U='uint256'
 i=lambda n,t:dict(name=n,type=t)
 F=lambda n,ins,outs=[]:dict(type='function',name=n,inputs=ins,outputs=outs,stateMutability='nonpayable')

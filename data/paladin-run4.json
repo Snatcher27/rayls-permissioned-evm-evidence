@@ -1,0 +1,156 @@
+{
+ "utc": "2026-12-25T14:19:46Z",
+ "image": "lfdecentralizedtrust/paladin@sha256:2ed4b235b5613cc873ee2d9a64152caafed38280a10e15d3bd0b241b9f3f82f9",
+ "steps": [
+  {
+   "utc": "2026-12-25T14:19:48Z",
+   "step": "deploy token, notary on node 1",
+   "seconds": 1.8,
+   "token": "0xf45bcadcc83dea176213ae4e22f5af918d08647b"
+  },
+  {
+   "utc": "2026-12-25T14:19:52Z",
+   "step": "mint 1000000 to Bank A",
+   "ok": true,
+   "seconds": 0.9,
+   "error": null
+  },
+  {
+   "utc": "2026-12-25T14:19:56Z",
+   "step": "Bank A pays Bank B 432123",
+   "confirmed": true,
+   "seconds": 1.2,
+   "chain_tx": "0x0ad167c50519afcdf72ef062b8cd895d54a9c8fd7a39538d9cd7e3c3c6d1d0b9",
+   "error": null
+  },
+  {
+   "utc": "2026-12-25T14:20:00Z",
+   "step": "operator: records on its own node",
+   "coins": [
+    "1000000",
+    "432123",
+    "567877"
+   ],
+   "holds_the_payment": true
+  },
+  {
+   "utc": "2026-12-25T14:20:00Z",
+   "step": "operator asks its own node for Bank B's balance",
+   "answer": {
+    "overflow": false,
+    "totalBalance": "432123",
+    "totalStates": "1"
+   }
+  },
+  {
+   "utc": "2026-12-25T14:20:00Z",
+   "step": "Bank A: records on its own node",
+   "coins": [
+    "1000000",
+    "432123",
+    "567877"
+   ],
+   "holds_the_payment": true
+  },
+  {
+   "utc": "2026-12-25T14:20:00Z",
+   "step": "Bank A asks its own node for Bank B's balance",
+   "answer": {
+    "overflow": false,
+    "totalBalance": "432123",
+    "totalStates": "1"
+   }
+  },
+  {
+   "utc": "2026-12-25T14:20:00Z",
+   "step": "Bank B: records on its own node",
+   "coins": [
+    "432123"
+   ],
+   "holds_the_payment": true
+  },
+  {
+   "utc": "2026-12-25T14:20:00Z",
+   "step": "Bank B asks its own node for Bank B's balance",
+   "answer": {
+    "overflow": false,
+    "totalBalance": "432123",
+    "totalStates": "1"
+   }
+  },
+  {
+   "utc": "2026-12-25T14:20:00Z",
+   "step": "Bank C: records on its own node",
+   "coins": [],
+   "holds_the_payment": false
+  },
+  {
+   "utc": "2026-12-25T14:20:00Z",
+   "step": "Bank C asks its own node for Bank B's balance",
+   "answer": {
+    "overflow": false,
+    "totalBalance": "0",
+    "totalStates": "0"
+   }
+  },
+  {
+   "utc": "2026-12-25T14:20:00Z",
+   "step": "what any member reads on the shared Besu chain",
+   "tx": "0x0ad167c50519afcdf72ef062b8cd895d54a9c8fd7a39538d9cd7e3c3c6d1d0b9",
+   "token_contract": "0xf45bcadcc83dea176213ae4e22f5af918d08647b",
+   "submitted_by": "0x53edc1d7debd76c3724136de31147bea3cdc9d92",
+   "amount_visible": false,
+   "payer_address_visible": false,
+   "payee_address_visible": false,
+   "operator_address_visible": true
+  },
+  {
+   "utc": "2026-12-25T14:20:02Z",
+   "step": "Bank C down: before, all up",
+   "confirmed": true,
+   "seconds": 1.5,
+   "error": null
+  },
+  {
+   "utc": "2026-12-25T14:20:06Z",
+   "step": "Bank C down: Bank C node stopped, A pays B",
+   "confirmed": true,
+   "seconds": 0.9,
+   "error": null
+  },
+  {
+   "utc": "2026-12-25T14:20:08Z",
+   "step": "Bank C down: after, all up, a new payment",
+   "confirmed": true,
+   "seconds": 0.6,
+   "error": null
+  },
+  {
+   "utc": "2026-12-25T14:20:10Z",
+   "step": "operator down: before, all up",
+   "confirmed": true,
+   "seconds": 2.1,
+   "error": null
+  },
+  {
+   "utc": "2026-12-25T14:20:43Z",
+   "step": "operator down: operator node stopped, A pays B",
+   "confirmed": false,
+   "seconds": 30,
+   "error": null
+  },
+  {
+   "utc": "2026-12-25T14:20:56Z",
+   "step": "operator down: node started again, the same payment",
+   "confirmed": true,
+   "waited_s": 10.9
+  },
+  {
+   "utc": "2026-12-25T14:20:58Z",
+   "step": "operator down: after, all up, a new payment",
+   "confirmed": true,
+   "seconds": 2.1,
+   "error": null
+  }
+ ]
+}

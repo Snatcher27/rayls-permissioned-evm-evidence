@@ -78,5 +78,14 @@ for i in (2,3,4,5):
     S={s['step']:s for s in L(f'prividium-core-run{i}')['steps']}
     seen=[S[f'{w} asks for the payment']['found'] for w in ('A','admin','B','no login')]
     sub='error' in S['B submits a payment signed by A']
-    ok(f'run{i}: A and admin see the payment, B and no-login do not, and B cannot send as A',seen==[True,True,False,False] and sub)
+    ok(f'prividium run{i}: A and admin see the payment, B and no-login do not, and B cannot send as A',seen==[True,True,False,False] and sub)
+for i in (2,3,4,5):
+    S={s['step']:s for s in L(f'paladin-run{i}')['steps']}
+    holds=[S[f'{w}: records on its own node']['holds_the_payment'] for w in ('operator','Bank A','Bank B','Bank C')]
+    sh=S['what any member reads on the shared Besu chain']
+    ok(f'paladin run{i}: payment on operator/A/B not C, shared chain hides amount and parties, C-down ok, operator-down waits then confirms',
+       holds==[True,True,True,False] and (sh['amount_visible'],sh['payer_address_visible'],sh['payee_address_visible'])==(False,False,False)
+       and S['Bank C down: Bank C node stopped, A pays B']['confirmed']
+       and not S['operator down: operator node stopped, A pays B']['confirmed']
+       and S['operator down: node started again, the same payment']['confirmed'])
 print('\n'+('ALL CHECKS PASS' if not bad else f'{len(bad)} FAILED: {bad}'))

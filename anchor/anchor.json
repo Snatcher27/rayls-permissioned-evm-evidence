@@ -1,0 +1,11 @@
+{
+ "chain_id": 7295799,
+ "tx": "0x3562fa78c1bd72a582d49153af66caeefa340f669459b0a785292f0c0c57f044",
+ "block": 30191628,
+ "status": "0x1",
+ "time_utc": "2026-12-25T09:22:05Z",
+ "from": "0x788C499C1f39795a507B4afD450E109D6A68E9b7",
+ "data": "0x85bb51ef755ed3cceae6f49fe21d60d08633cd619595770d6f2575a352e41dea",
+ "plan_sha256": "85bb51ef755ed3cceae6f49fe21d60d08633cd619595770d6f2575a352e41dea",
+ "match": true
+}

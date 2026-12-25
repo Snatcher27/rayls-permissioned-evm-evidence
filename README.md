@@ -1,6 +1,6 @@
 # Permissioned EVM networks for banks: what happens when one bank breaks the rule or goes offline
 
-Raw data, scripts and an offline checker for five tests run on 25 December 2026. Author: Snatcher27 (Snatcher_27 in the Rayls Rail community program). This is my own work, not a Rayls Labs publication.
+Raw data, scripts and an offline checker for eight tests run on 25 December 2026. Author: Snatcher27 (Snatcher_27 in the Rayls Rail community program). This is my own work, not a Rayls Labs publication.
 
 Rebuild every number below, offline, with only Python: `python3 check.py`
 
@@ -12,6 +12,11 @@ Rebuild every number below, offline, with only Python: `python3 check.py`
 4. **Who can read it.** On plain Besu, Bank D's node returned the sender, receiver, amount and both balances of Bank A's payment. On Rayls, a payment made inside Bank A's ledger was not found on Bank B's ledger or on the Hub.
 5. **Same contract.** One compiled token gave the same deployed code, the same results and the same gas on Besu and on a Rayls ledger.
 6. **Extra: the list inside the chain rules (Avalanche L1).** After Bank D changed its own rule file, A, B and C went on to block 5 and D stayed at block 1, refusing their blocks.
+7. **Polygon CDK Besu (Besu layer only).** With the same allowlist file on every node, every node refused the unlisted account. With one validator missing the file, 5 of 5 payments confirmed through it. Polygon's runbook warns about exactly this and says to put the file on every node.
+8. **Prividium Core.** Bank B and a caller with no login could not find Bank A's payment or read its balance. Bank A and the admin could. With the access API stopped, Bank A could not read or send, while the chain went on making blocks.
+9. **Paladin.** The operator, Bank A and Bank B held the payment. Bank C did not. The shared chain showed no amount and neither bank's address. With Bank C down, A still paid B. With the operator (the token's notary) down, the payment waited and confirmed after the restart.
+
+Outage runs from Test 2:
 
 | Validators down | Request timeout | Down for | Runs | Longest gap between blocks | Restart to first new block |
 |---|---|---|---|---|---|
@@ -33,6 +38,9 @@ Rebuild every number below, offline, with only Python: `python3 check.py`
 | 4. Who can read a payment | Besu: read A's payment from D's node. Rayls: ask B's ledger and the Hub for a transaction made inside A's ledger. | `scripts/rayls_down.py` | `data/read-besu.json`, `data/rayls-down.json` |
 | 5. Same contract, two ledgers | `contracts/BankToken.sol`, compiled once, deployed to Besu and to a Rayls member ledger. | `scripts/portability.py` | `data/portability.json` |
 | Extra. The list inside the chain rules | Four local Avalanche L1 validators (subnet-evm v0.8.0). D's own upgrade file switches the list off at a set time. | `scripts/avax_net.py`, `scripts/avax_rule.py` | `data/avalanche-*` |
+| 6. Polygon CDK Besu | Four validators and one RPC node, Besu 26.9.0, flags from [0xPolygon/cdk-besu](https://github.com/0xPolygon/cdk-besu). No Agglayer connection. | `scripts/cdk_net.sh`, `scripts/rule_break.py`, `scripts/outage.py` | `data/cdk-besu-*` |
+| 7. Prividium Core | [matter-labs/prividium-core](https://github.com/matter-labs/prividium-core) in front of a local Besu network, its `besu` chain type. | `scripts/prividium_core.py` | `data/prividium-core.json` |
+| 8. Paladin | Four [Paladin](https://github.com/LFDT-Paladin/paladin) nodes on one Besu network, with a Noto token. | `scripts/paladin_net.py`, `scripts/paladin_test.py` | `data/paladin.json` |
 
 ## Is the Test 1 result a Besu bug?
 
@@ -47,8 +55,14 @@ No. The [Besu documentation](https://github.com/besu-eth/besu-docs/blob/main/doc
 3. During the Rayls runs, the bridge services of the demo stack were not running because of a port clash on my machine. The two ledgers and the Hub were. No payment between banks was tested here.
 4. The Avalanche extra was run. My machine allows fewer open files than AvalancheGo asks for, so I rebuilt AvalancheGo v1.14.0 and subnet-evm v0.8.0 from source with that one start-up limit lowered to 19,000.
 5. The first Avalanche run gave the four banks equal weight. The first block after D's change was not accepted within 12 seconds and had been accepted by a check about 40 seconds later. A second run gave D 10% of the weight. Both files are kept.
+6. Tests 6 to 8 were added after the first results were known. Their plan is `PLAN-2.md`, committed before the runs but not sent to a chain.
+7. Prividium Core ran in front of Besu, not a ZKsync chain. It supports both. I could not download the ZKsync node image from my machine, so nothing about zero-knowledge proofs was tested. I stopped the Besu node behind the API in place of a ZKsync sequencer.
+8. Paladin used four nodes, not three. In my first set-up one node was both payer and notary, which muddied the result. My first two attempts also used SQLite, and payments sent from another node did not confirm. After I moved to Postgres, which Paladin's own devnet uses, they did. Those attempts are not counted. Their data files were overwritten by the next run, so `data/discarded/paladin-first-attempts.md` keeps the console output. Paladin's devnet uses Kubernetes, which does not run on my machine, so I wrote the node configuration by hand.
 
 ## Limits
+
+- Tests 6 to 8 cover the public, open-source parts only. Not tested: Agglayer, Prividium's admin and user apps, and Kaleido's hosted platform. Kaleido created Paladin, which is now an LF Decentralized Trust project, so Test 8 is a result about Paladin.
+- The files for Tests 7 and 8 hold one run each. I ran the Test 7 reading steps more than once while fixing the script, and the file keeps the last run. In both designs somebody can see more than the members: the admin in Test 7, the operator in Test 8. That is by design, and it is where an auditor would look.
 
 - One machine with four CPU cores. The networks shared it, and other work ran at the same time. The results show how each design behaves, not production speed.
 - Few runs per setting. Recovery times vary a lot between runs, so every run is listed.
@@ -60,4 +74,4 @@ No. The [Besu documentation](https://github.com/besu-eth/besu-docs/blob/main/doc
 
 ## Versions
 
-Besu 26.12.0 (`sha256:f8b997b49294793dde8b44cd7edc8b248f5f6ca27a1e990ea047578507128cea`). Rayls demo stack from rayls-sovereign-cli commit c356f92, ledger client 1.2.2 (`sha256:375b0f88a3bdcdcaeed130b369c8f5ab618a737ddbb4525693b95c7440d8f1e6`), Hub client Besu 24.1.2 as shipped in the demo. solc 0.8.28, EVM target Shanghai. AvalancheGo v1.14.0, subnet-evm v0.8.0.
+Besu 26.12.0 (`sha256:f8b997b49294793dde8b44cd7edc8b248f5f6ca27a1e990ea047578507128cea`). Rayls demo stack from rayls-sovereign-cli commit c356f92, ledger client 1.2.2 (`sha256:375b0f88a3bdcdcaeed130b369c8f5ab618a737ddbb4525693b95c7440d8f1e6`), Hub client Besu 24.1.2 as shipped in the demo. solc 0.8.28, EVM target Shanghai. AvalancheGo v1.14.0, subnet-evm v0.8.0. Tests 6 to 8: Besu 26.9.0 and 26.12.0, prividium-core commit 4f1347d, Paladin image `sha256:2ed4b235b5613cc873ee2d9a64152caafed38280a10e15d3bd0b241b9f3f82f9` (commit ad0c206).

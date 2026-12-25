@@ -1,4 +1,4 @@
-"""One bank's node does not apply the allowlist. rule_break.py NAME BASEPORT OUT.json WORKDIR"""
+"""One bank's node does not apply the allowlist. rule_break.py NAME BASEPORT OUT.json WORKDIR [rpc]  (rpc: also try node 5, a non-validating RPC node)"""
 import sys,json,os
 from lib import *
 from eth_account import Account
@@ -33,4 +33,5 @@ r['unlisted_via_D']=[]
 for k in range(5):
     x=show(send(un,P+4,nonce(un,P+4))); r['unlisted_via_D'].append(x)
     if 'refused' in x or not x.get('mined'): break
+if len(sys.argv)>5: r['unlisted_via_rpc_node']=show(send(un,P+5,nonce(un,P+5)))
 json.dump(r,open(out,'w'),indent=1); print(json.dumps(r,indent=1))

@@ -1,0 +1,42 @@
+{
+ "net": "cdkall",
+ "utc": "2026-12-25T10:07:31Z",
+ "client": null,
+ "listed": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+ "unlisted": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+ "listed_via_A": {
+  "tx": "0x4b89fcae39eac71181f0c3362623f576992667cc383f351973cc3b75ba7d869c",
+  "mined": true,
+  "status": "0x1",
+  "block": 1,
+  "proposer": "B",
+  "holds_block": {
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true
+  }
+ },
+ "unlisted_via_A": {
+  "refused": "Sender account not authorized to send transactions",
+  "code": -32007
+ },
+ "unlisted_via_B": {
+  "refused": "Sender account not authorized to send transactions",
+  "code": -32007
+ },
+ "unlisted_via_C": {
+  "refused": "Sender account not authorized to send transactions",
+  "code": -32007
+ },
+ "unlisted_via_D": [
+  {
+   "refused": "Sender account not authorized to send transactions",
+   "code": -32007
+  }
+ ],
+ "unlisted_via_rpc_node": {
+  "refused": "Sender account not authorized to send transactions",
+  "code": -32007
+ }
+}

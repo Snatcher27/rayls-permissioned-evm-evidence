@@ -33,4 +33,18 @@ b=L('read-besu'); ok("Besu: Bank D's node returned sender, receiver, amount and 
 print('\nTest 5. One contract, two ledgers'); p=L('portability'); ok('same deployed code',p['same_code']); ok('same results on five calls',p['same_results']); ok('same gas on five calls',[c['gas'] for c in p['besu']['calls']]==[c['gas'] for c in p['rayls']['calls']])
 print('\nExtra. Allowlist in chain rules (Avalanche L1)'); a=L('avalanche-rule'); h=a['steps'][-1]['heights']; print('  final heights',h)
 ok('after D changed its rule file, A, B and C went on and D stayed behind',h['A']==h['B']==h['C']>h['D']); ok('unlisted account refused on all paths tried',all('refused' in s for s in a['steps'] if 'unlisted' in s['step']))
+print('\nTest 6. Polygon CDK Besu, Besu layer only')
+f=L('cdk-besu-same-file'); o=L('cdk-besu-one-without'); keys=['unlisted_via_A','unlisted_via_B','unlisted_via_C','unlisted_via_rpc_node']
+ok('same allowlist file on all five nodes: every node refuses the unlisted account',all('not authorized' in f[k].get('refused','') for k in keys) and 'refused' in f['unlisted_via_D'][0])
+m=o['unlisted_via_D']; print(f"  one validator without the file: {sum(bool(x.get('mined')) for x in m)}/{len(m)} confirmed through it"); ok('one validator without the file: 5 of 5 confirmed, all held by all four validators',len(m)==5 and all(x.get('mined') and x['proposer']=='D' and all(x['holds_block'].values()) for x in m)); ok('the other validators and the RPC node still refuse',all('not authorized' in o[k].get('refused','') for k in keys))
+C=[json.loads(l) for l in open('data/cdk-besu-outage.jsonl')]; print('  two of four down for 30 s, longest gaps:',sorted(r['longest_block_gap_s'] for r in C)); ok('3 outage runs, all recovered',len(C)==3 and all(r['recovered'] for r in C))
+print('\nTest 7. Prividium Core'); S={s['step']:s for s in L('prividium-core')['steps']}
+ok("A and the admin see A's payment; B and a caller with no login do not",[S[f'{w} asks for the payment']['found'] for w in ('A','admin','B','no login')]==[True,True,False,False])
+ok("A and the admin get A's balance; B and a caller with no login do not",[S[f"{w} asks for A's balance"]['answered'] for w in ('A','admin','B','no login')]==[True,True,False,False])
+ok('B gets the block with no transactions shown',S['B asks for the block that holds it, with full transactions']['transactions_shown']==0); ok('B cannot submit a payment signed by A','error' in S['B submits a payment signed by A'])
+x=S['access API stopped']; ok('API stopped: A cannot read or send, the chain goes on',(x['A_can_read'],x['A_can_send'],x['chain_still_makes_blocks'])==(False,False,True)); x=S['access API started again, same login token']; ok('API back: A can read and send',x['A_can_read'] and x['A_can_send'])
+print('\nTest 8. Paladin'); S={s['step']:s for s in L('paladin')['steps']}
+ok('payment is on the nodes of the operator, A and B, not C',[S[f'{w}: records on its own node']['holds_the_payment'] for w in ('operator','Bank A','Bank B','Bank C')]==[True,True,True,False])
+x=S['what any member reads on the shared Besu chain']; ok('shared chain: no amount, no payer or payee address; the operator address is there',(x['amount_visible'],x['payer_address_visible'],x['payee_address_visible'],x['operator_address_visible'])==(False,False,False,True))
+ok('Bank C down: A still pays B',S['Bank C down: Bank C node stopped, A pays B']['confirmed']); ok('operator down: the payment waits, then confirms after the restart',(S['operator down: operator node stopped, A pays B']['confirmed'],S['operator down: node started again, the same payment']['confirmed'])==(False,True))
 print('\n'+('ALL CHECKS PASS' if not bad else f'{len(bad)} FAILED: {bad}'))

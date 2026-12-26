@@ -2,10 +2,10 @@
 bb0fcef0984059c17931bc16abfa65eb2f6b2126f01b9346abcb0e43e231d695  ./PLAN-2.md
 953e5fef91cde6fbecaf044127f27633559cc863e5679affa7bcce01a48f070e  ./PLAN-3.md
 85bb51ef755ed3cceae6f49fe21d60d08633cd619595770d6f2575a352e41dea  ./PLAN.md
-d97b0c400b97681d04eba03273e3da33f42aa1324615b06fea62ce67eb4b6b8f  ./README.md
+4c372bf993fa5108997b6092ef4bb79573405dca13af84f27080b213856da221  ./README.md
 737a2b8ceb0f01569f58de376656b29e129acb7e1c7bb90c8394192810a9287c  ./anchor/PLAN.sha256
 eca08a8f964295049601ce5c10aaeada02bedb312da710aac7ed05868b753a5e  ./anchor/anchor.json
-696c491d6fdb05f4d80c81fa6a655fc35c89c7479593d7001f368005b97b974c  ./check.py
+93bf109a09f3baec67aa222d9f735a3c0e84849d221976d147f84d3687164697  ./check.py
 085c468f3e13a7e6c7b695d3614b6f0a6e13d8ea5344aeccc35b85afec7ae8d5  ./contracts/BankToken.json
 6b4c2e697970c9f9b44096cc02daaccef8b009466fae24336e1d3c91e2b24fcb  ./contracts/BankToken.sol
 f8ee549d7cbeca18c0c809eb4fa54c9d53e0761f79999c5128cd3659ce6b92e6  ./contracts/ListedToken.json
@@ -27,6 +27,7 @@ fab0a4e803acc9f7c04982dde4d09a13444bb719dc451308a3792b8dd97401dd  ./data/discard
 0b70546073116db52b80e86dc933b511a4d131e9a0137c41489b17c13ec254ed  ./data/discarded/rayls-freeze-first-attempt.json
 a7e54b9c964eacefc7c9b2204f736244ef5fd451beb68aa053834371d934008c  ./data/discarded/rule-break.json
 dcf0f2993afe6e21baa8f791dc6aadfc1949dcabccfecafd459f3723699fef25  ./data/discarded/rule-control.json
+c58634b74585b8ed4cd53646b1765afe4f1f699bd6b6143e405d2cad077e6d18  ./data/live-testnet-rule.json
 330aeda40a6a0b6ea09548db6b195a11a6365c0ceba9294da42cc0001e1eb059  ./data/outage-restart-all.jsonl
 baf52c41f9bd94321c294f40a64dfa7e27136c9982fb8f56349d033001635df6  ./data/outage-t10a.jsonl
 a34bb1e4690c975768ea7bf7461b62b470b7fc58f0781a161517fc467f8410d6  ./data/outage-t10b.jsonl
@@ -75,3 +76,4 @@ b5bf81f7f7158c284fefc4e80c4f3b885237783146d269615f223f2b35f7a55a  ./scripts/priv
 14c2b66f6de0794c8cf50025817ca3885775fce6bc8c68dd9d1b34740583c9a1  ./scripts/rayls_down.py
 8a3331df6be2ce3c9004a20f2774214f0d2ee087fcd9817e61900eb269978ef0  ./scripts/rayls_who_sees.py
 4174101373b51ab91afdeec0f6b0dec3564a5863e84fa1f65e4a113c3053d810  ./scripts/rule_break.py
+a1638eeed84e982f592e932d4bcac8d4b9b42b89324a4b955c9f7193b3776001  ./scripts/rule_live_testnet.py

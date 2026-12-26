@@ -28,6 +28,8 @@ Outage runs from Test 2:
 | 2 of 4 | 10 s | 30 s | 3 | 113 s / 118 s / 124 s | 82.1 s / 88.4 s / 94.3 s |
 | 2 of 4 | 10 s | 60 s | 3 | 141 s / 228 s / 243 s | 80.9 s / 168.3 s / 183.8 s |
 
+**Also, live on the public testnet.** The contract-level version of Test 1 was run on the Rayls public testnet (chain 7295799), where anyone can replay it. From an approved sender, a transfer to an address the operator had not approved was reverted by the chain itself (no balance moved); the same transfer went through once the address was approved. The deploy, the rejected transfer and the accepted transfer are in `data/live-testnet-rule.json`, each with a hash to check on [the explorer](https://testnet-explorer.rayls.com/tx/0xf5a1e62cb14fa67fb6d6fd4d147c82d6ba23370bd972fc4d15d4252a5a91e8e1).
+
 ## What each test does
 
 | Test | Set-up | Script | Data |
@@ -41,6 +43,7 @@ Outage runs from Test 2:
 | 6. Polygon CDK Besu | Four validators and one RPC node, Besu 26.9.0, flags from [0xPolygon/cdk-besu](https://github.com/0xPolygon/cdk-besu). No Agglayer connection. | `scripts/cdk_net.sh`, `scripts/rule_break.py`, `scripts/outage.py` | `data/cdk-besu-*` |
 | 7. Prividium Core | [matter-labs/prividium-core](https://github.com/matter-labs/prividium-core) in front of a local Besu network, its `besu` chain type. | `scripts/prividium_core.py` | `data/prividium-core.json` |
 | 8. Paladin | Four [Paladin](https://github.com/LFDT-Paladin/paladin) nodes on one Besu network, with a Noto token. | `scripts/paladin_net.py`, `scripts/paladin_test.py` | `data/paladin.json` |
+| Extra. The same rule, live on the public testnet | `contracts/ListedToken.json` deployed to the Rayls testnet (chain 7295799); an approved sender's transfer to an unapproved address, then the same transfer once approved. | `scripts/rule_live_testnet.py` | `data/live-testnet-rule.json` |
 
 ## Is the Test 1 result a Besu bug?
 

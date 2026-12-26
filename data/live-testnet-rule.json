@@ -1,0 +1,47 @@
+{
+ "chainId": 7295799,
+ "operator": "0x788C499C1f39795a507B4afD450E109D6A68E9b7",
+ "recipient": "0xe8C5aB493182e25dA3bc63834d379F224816B934",
+ "steps": [
+  {
+   "label": "deploy",
+   "hash": "0xf5a1e62cb14fa67fb6d6fd4d147c82d6ba23370bd972fc4d15d4252a5a91e8e1",
+   "status": 1,
+   "contractAddress": "0x0cf5a0e1f24b1b9508c6c1282ae0b4aec5e2f4da",
+   "explorer": "https://testnet-explorer.rayls.com/tx/0xf5a1e62cb14fa67fb6d6fd4d147c82d6ba23370bd972fc4d15d4252a5a91e8e1"
+  },
+  {
+   "label": "mint",
+   "hash": "0xac71c56bcdbaddf79b8615befc9a043e0080579364f70f00d1ae456940d32994",
+   "status": 1,
+   "contractAddress": null,
+   "explorer": "https://testnet-explorer.rayls.com/tx/0xac71c56bcdbaddf79b8615befc9a043e0080579364f70f00d1ae456940d32994"
+  },
+  {
+   "label": "transfer-unapproved",
+   "hash": "0xa3be5bf5f065836d8fcf19c557677dcaa16249efcc1f356852e84be97897073d",
+   "status": 0,
+   "contractAddress": null,
+   "explorer": "https://testnet-explorer.rayls.com/tx/0xa3be5bf5f065836d8fcf19c557677dcaa16249efcc1f356852e84be97897073d"
+  },
+  {
+   "label": "approve-R",
+   "hash": "0x0d55e6795561c2ae571bbf542b2073eb0ef92bfb22fecdb4bae9831e0c6b4b52",
+   "status": 1,
+   "contractAddress": null,
+   "explorer": "https://testnet-explorer.rayls.com/tx/0x0d55e6795561c2ae571bbf542b2073eb0ef92bfb22fecdb4bae9831e0c6b4b52"
+  },
+  {
+   "label": "transfer-approved",
+   "hash": "0xc00413bb315501ebc3831a192436c4f77275bd424a470084f8fbed8a93fae42f",
+   "status": 1,
+   "contractAddress": null,
+   "explorer": "https://testnet-explorer.rayls.com/tx/0xc00413bb315501ebc3831a192436c4f77275bd424a470084f8fbed8a93fae42f"
+  }
+ ],
+ "contract": "0x0Cf5A0e1f24b1B9508C6c1282aE0b4Aec5e2f4da",
+ "final_balances": {
+  "operator": 900,
+  "recipient": 100
+ }
+}

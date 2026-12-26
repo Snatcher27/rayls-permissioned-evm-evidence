@@ -96,4 +96,12 @@ ok('1 of 4 down: every run recovered',all(r['recovered'] for r in A1) and len(A1
 ok('1 of 4 down, 60s window: finalized without the down node (proposer window reopened, self-healed)',all(r['finalized_while_down'] for r in A1 if r['planned_down_s']==60))
 ok('1 of 4 down, 30s window: not yet finalized while down, completed once the node resumed',all(not r['finalized_while_down'] and r['finalized_after_resume_s'] is not None for r in A1 if r['planned_down_s']==30))
 ok('2 of 4 down: never finalized while down (no quorum), only after a validator returned',all((not r['finalized_while_down']) and r['recovered'] for r in A2) and len(A2)==5)
+print('\nExtra. The same rule, live on the Rayls public testnet (chain 7295799; verify each hash on testnet-explorer.rayls.com)')
+LT=L('live-testnet-rule'); ST={s['label']:s for s in LT['steps']}
+for s in LT['steps']: print(f"  {s['label']:20} status={s['status']}  {s['hash']}")
+ok('deploy and mint succeeded',ST['deploy']['status']==1 and ST['mint']['status']==1)
+ok('transfer to an UNAPPROVED address was reverted on-chain (status 0, no balance moved)',ST['transfer-unapproved']['status']==0)
+ok('after setApproved, the same transfer succeeded (status 1)',ST['approve-R']['status']==1 and ST['transfer-approved']['status']==1)
+ok('final balances: 100 moved only after approval (operator 900, recipient 100)',LT['final_balances']=={'operator':900,'recipient':100})
+
 print('\n'+('ALL CHECKS PASS' if not bad else f'{len(bad)} FAILED: {bad}'))

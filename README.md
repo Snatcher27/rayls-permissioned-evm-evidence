@@ -1,6 +1,8 @@
 # Permissioned EVM networks for banks: what happens when one bank breaks the rule or goes offline
 
-Raw data, scripts and an offline checker for eight tests run on 25 December 2026. Author: Snatcher27 (Snatcher_27 in the Rayls Rail community program). This is my own work, not a Rayls Labs publication.
+Raw data, scripts and an offline checker for tests run on local networks on 25 December 2026, plus one live test on the Rayls public testnet on 26 December 2026. Author: Snatcher27 (Snatcher_27 in the Rayls Rail community program). This is my own work, not a Rayls Labs publication.
+
+Full article: [Who offers permissioned EVM networks for banks?](https://medium.com/@Snatcher_27/who-offers-permissioned-evm-networks-for-banks-45e338b28f3c)
 
 Rebuild every number below, offline, with only Python: `python3 check.py`
 
@@ -28,7 +30,7 @@ Outage runs from Test 2:
 | 2 of 4 | 10 s | 30 s | 3 | 113 s / 118 s / 124 s | 82.1 s / 88.4 s / 94.3 s |
 | 2 of 4 | 10 s | 60 s | 3 | 141 s / 228 s / 243 s | 80.9 s / 168.3 s / 183.8 s |
 
-**Also, live on the public testnet.** The contract-level version of Test 1 was run on the Rayls public testnet (chain 7295799), where anyone can replay it. From an approved sender, a transfer to an address the operator had not approved was reverted by the chain itself (no balance moved); the same transfer went through once the address was approved. The deploy, the rejected transfer and the accepted transfer are in `data/live-testnet-rule.json`, each with a hash to check on [the explorer](https://testnet-explorer.rayls.com/tx/0xf5a1e62cb14fa67fb6d6fd4d147c82d6ba23370bd972fc4d15d4252a5a91e8e1).
+**Also, live on the public testnet.** The contract-level version of Test 1 was run on the Rayls public testnet (chain 7295799) on 26 December 2026, where anyone can replay it. It was added after the three test plans. From an approved sender, a transfer to an address the operator had not approved was reverted by the chain itself (no balance moved); the same transfer went through once the address was approved. The deploy, the rejected transfer and the accepted transfer are in `data/live-testnet-rule.json`, each with a hash to check on [the explorer](https://testnet-explorer.rayls.com/tx/0xf5a1e62cb14fa67fb6d6fd4d147c82d6ba23370bd972fc4d15d4252a5a91e8e1).
 
 ## What each test does
 
@@ -72,7 +74,7 @@ No. The [Besu documentation](https://github.com/besu-eth/besu-docs/blob/main/doc
 - With the Hub down, only payments inside a bank's own ledger were tested. Payments between banks need the Hub.
 - "Bank B and the Hub could not find it" was checked with standard transaction and code lookups, not an attack.
 - In the Avalanche test, D did not get to propose an unlisted payment, because its rule file already put it out of step with the others.
-- Test accounts use the public Hardhat test keys, or throwaway keys made from a text label in the script (Tests 7 and 8). The networks were local and temporary.
+- Test accounts use the public Hardhat test keys, or throwaway keys made from a text label in the script (Tests 7 and 8). The networks were local and temporary, except for the live test, which used my own funded account on the Rayls public testnet.
 
 ## Versions
 

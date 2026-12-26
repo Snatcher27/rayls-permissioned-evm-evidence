@@ -2,10 +2,10 @@
 bb0fcef0984059c17931bc16abfa65eb2f6b2126f01b9346abcb0e43e231d695  ./PLAN-2.md
 953e5fef91cde6fbecaf044127f27633559cc863e5679affa7bcce01a48f070e  ./PLAN-3.md
 85bb51ef755ed3cceae6f49fe21d60d08633cd619595770d6f2575a352e41dea  ./PLAN.md
-2bbfc5e5aab3ba547359231ced0297655a65c96aec2a2c48c4f97aea66bf38a7  ./README.md
+836e0313dfde6ba78ea74e63e46a10003523b87883eb55ed3a960dee10bcdc96  ./README.md
 737a2b8ceb0f01569f58de376656b29e129acb7e1c7bb90c8394192810a9287c  ./anchor/PLAN.sha256
 eca08a8f964295049601ce5c10aaeada02bedb312da710aac7ed05868b753a5e  ./anchor/anchor.json
-93bf109a09f3baec67aa222d9f735a3c0e84849d221976d147f84d3687164697  ./check.py
+81d4c98ed359bbdb28815231cbd51895f9bcde166c84b9278571e47b1dba44ff  ./check.py
 085c468f3e13a7e6c7b695d3614b6f0a6e13d8ea5344aeccc35b85afec7ae8d5  ./contracts/BankToken.json
 6b4c2e697970c9f9b44096cc02daaccef8b009466fae24336e1d3c91e2b24fcb  ./contracts/BankToken.sol
 f8ee549d7cbeca18c0c809eb4fa54c9d53e0761f79999c5128cd3659ce6b92e6  ./contracts/ListedToken.json
@@ -21,7 +21,7 @@ d1f22a3c16998c3e44bdeb2e4b475bbe8f36168ef3675a07389127c6cc9c88b0  ./data/cdk-bes
 e86b885da039d0ca1967020b93496fb384eed6c0b5f9ceb7d14845cf3b87fffc  ./data/cdk-besu-outage.jsonl
 9511a36ad59e6b557414664c8160a56b517de70834acaa70567dd6dc66e940fe  ./data/cdk-besu-same-file.json
 6435f0194a2778b9f7b3c6fe9f5a4c27388fbdbba22914af5d927b887230d275  ./data/contract-rule.json
-1d7fc5dd17aacec18db1f21c03208223493531d972abf1acb540241c6450cb26  ./data/discarded/README.txt
+396307b1c49a673c243e3096abc5b4046e4b0d3e7a4c7828b9358adb8985da88  ./data/discarded/README.txt
 009468c4a9d097d875dce5a8b367b5bb81e43e6482f3cd7d5988145e93239a4f  ./data/discarded/paladin-first-attempts.md
 fab0a4e803acc9f7c04982dde4d09a13444bb719dc451308a3792b8dd97401dd  ./data/discarded/rayls-down-first-try.json
 0b70546073116db52b80e86dc933b511a4d131e9a0137c41489b17c13ec254ed  ./data/discarded/rayls-freeze-first-attempt.json

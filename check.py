@@ -31,7 +31,7 @@ ok('A 5/5 with the Hub down and 5/5 with B down',n('Hub down: A internal transfe
 r=S['read of A internal transfer']; ok("A's internal transfer: found on A, not on B, not on the Hub",(r['on_A'],r['on_B'],r['on_Hub'])==(True,False,False))
 b=L('read-besu'); ok("Besu: Bank D's node returned sender, receiver, amount and both balances of an A payment",b['amount']==4321 and b['receiver_balance']==4321)
 print('\nTest 5. One contract, two ledgers'); p=L('portability'); ok('same deployed code',p['same_code']); ok('same results on five calls',p['same_results']); ok('same gas on five calls',[c['gas'] for c in p['besu']['calls']]==[c['gas'] for c in p['rayls']['calls']])
-print('\nExtra. Allowlist in chain rules (Avalanche L1)'); a=L('avalanche-rule'); h=a['steps'][-1]['heights']; print('  final heights',h)
+print('\nExtra A. Allowlist in chain rules (Avalanche L1)'); a=L('avalanche-rule'); h=a['steps'][-1]['heights']; print('  final heights',h)
 ok('after D changed its rule file, A, B and C went on and D stayed behind',h['A']==h['B']==h['C']>h['D']); ok('unlisted account refused on all paths tried',all('refused' in s for s in a['steps'] if 'unlisted' in s['step']))
 print('\nTest 6. Polygon CDK Besu, Besu layer only')
 f=L('cdk-besu-same-file'); o=L('cdk-besu-one-without'); keys=['unlisted_via_A','unlisted_via_B','unlisted_via_C','unlisted_via_rpc_node']
@@ -65,19 +65,25 @@ print('\nTest 10. Rayls with the Hub down and with Bank B down')
 for f in ('rayls-between-hubdown','rayls-between-bdown'):
     d=[s for s in L(f)['steps'] if 'while it is down' in s['step']]; print(f"  {f[14:]}: {len(d)} runs, down {sorted(s['down_s'] for s in d)} s")
     ok(f'{f[14:]}: every payment accepted on A, 5/5 internal, and arrived',all(s['accepted_on_A'] and s['payments_inside_A']==5 and s['arrived'] for s in d))
+fu=[s for f in ('rayls-between-hubdown','rayls-between-bdown') for s in L(f)['steps'] if s['step'].startswith('after')]; dn=[s['arrival_after_restart_s'] for f in ('rayls-between-hubdown','rayls-between-bdown') for s in L(f)['steps'] if 'while it is down' in s['step']]
+print(f"  arrival after the restart {min(dn)} to {max(dn)} s; follow-up payments seen within 60 s: {sum(s['arrived'] for s in fu)} of {len(fu)}, in {min(s['arrival_seconds'] for s in fu if s['arrived'])} to {max(s['arrival_seconds'] for s in fu if s['arrived'])} s")
+ok('follow-up payments: five of six seen within 60 s, as the README says',sum(s['arrived'] for s in fu)==5 and len(fu)==6)
 print('\nTest 11. Besu, all four validators restarted'); RA=[json.loads(l) for l in open('data/outage-restart-all.jsonl')]
 print(f"  {len(RA)} runs, first block after restart {sorted(r['restart_to_first_block_s'] for r in RA)} s")
 ok('restart-all: every run restarted all four and recovered',len(RA)==6 and all(r['restarted']=='all four' and r['recovered'] for r in RA))
+ok('restart-all: the payment sent during the outage did not confirm in any run, as the README says',all(r['payment_block'] is None for r in RA))
 print('\nTest 12. Contract-level allowlist on Bank D (no node allowlist)'); CR=L('contract-rule')
 ok("node allowlist still on A (sanity)",CR['node_allowlist_still_active_on_A'].get('code')==-32007)
 ok('five token payments from an unlisted account through D: none moved tokens',all(not x['succeeded'] and x['tokens_moved']==0 for x in CR['unlisted_via_D']))
 ok('control: once the contract approves the account, the same path succeeds',CR['control_same_account_approved_again']['succeeded'])
 ok('balances identical on all four nodes',len(set(CR['balance_after_on_each_node']))==1)
-print('\nTest 13. Prividium Core, repeated runs')
+print('\nTest 13. Prividium Core and Paladin, repeated runs')
 for i in (2,3,4,5):
     S={s['step']:s for s in L(f'prividium-core-run{i}')['steps']}
     seen=[S[f'{w} asks for the payment']['found'] for w in ('A','admin','B','no login')]
     sub='error' in S['B submits a payment signed by A']
+    x,y=S['access API stopped'],S['access API started again, same login token']
+    ok(f'prividium run{i}: API stopped, A cannot read or send and the chain goes on; API back, A can',(x['A_can_read'],x['A_can_send'],x['chain_still_makes_blocks'],y['A_can_read'],y['A_can_send'])==(False,False,True,True,True))
     ok(f'prividium run{i}: A and admin see the payment, B and no-login do not, and B cannot send as A',seen==[True,True,False,False] and sub)
 for i in (2,3,4,5):
     S={s['step']:s for s in L(f'paladin-run{i}')['steps']}
@@ -88,7 +94,7 @@ for i in (2,3,4,5):
        and S['Bank C down: Bank C node stopped, A pays B']['confirmed']
        and not S['operator down: operator node stopped, A pays B']['confirmed']
        and S['operator down: node started again, the same payment']['confirmed'])
-print('\nExtra. Avalanche L1 outage (Snowman consensus, 4 equal-weight validators)')
+print('\nExtra B. Avalanche L1 outage (Snowman consensus, 4 equal-weight validators)')
 A1=L('avalanche-outage-1down'); A2=L('avalanche-outage-2down')
 print(f"  1 of 4 down: {len(A1)} runs; finalize-while-down (s) {[r['finalized_while_down_s'] for r in A1]}")
 print(f"  2 of 4 down: {len(A2)} runs; finalize-while-down (s) {[r['finalized_while_down_s'] for r in A2]}")
@@ -96,7 +102,7 @@ ok('1 of 4 down: every run recovered',all(r['recovered'] for r in A1) and len(A1
 ok('1 of 4 down, 60s window: finalized without the down node (proposer window reopened, self-healed)',all(r['finalized_while_down'] for r in A1 if r['planned_down_s']==60))
 ok('1 of 4 down, 30s window: not yet finalized while down, completed once the node resumed',all(not r['finalized_while_down'] and r['finalized_after_resume_s'] is not None for r in A1 if r['planned_down_s']==30))
 ok('2 of 4 down: never finalized while down (no quorum), only after a validator returned',all((not r['finalized_while_down']) and r['recovered'] for r in A2) and len(A2)==5)
-print('\nExtra. The same rule, live on the Rayls public testnet (chain 7295799; verify each hash on testnet-explorer.rayls.com)')
+print('\nExtra C. The Test 12 contract, live on the Rayls public testnet (chain 7295799; verify each hash on testnet-explorer.rayls.com)')
 LT=L('live-testnet-rule'); ST={s['label']:s for s in LT['steps']}
 for s in LT['steps']: print(f"  {s['label']:20} status={s['status']}  {s['hash']}")
 ok('deploy and mint succeeded',ST['deploy']['status']==1 and ST['mint']['status']==1)
